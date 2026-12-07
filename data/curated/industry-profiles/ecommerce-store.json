@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "slug": "ecommerce-store",
+  "name": "E-commerce Store",
+  "category": "Retail & DTC",
+  "description": "Scoring profile for online storefronts, product detail pages (PDPs), and collection catalogs optimizing for AI shopping recommendations and rich product snippets.",
+  "weights": {
+    "geo": 0.3,
+    "structuredData": 0.4,
+    "technicalSeo": 0.3
+  },
+  "recommendedSchemas": [
+    {
+      "type": "Product",
+      "priority": "required",
+      "requiredProperties": ["name", "image", "offers"],
+      "recommendedProperties": ["sku", "brand", "description", "aggregateRating", "review"],
+      "rationale": "Core structured entity required for AI shopping agents and Google Merchant rich results to read price, stock status, and ratings."
+    },
+    {
+      "type": "Offer",
+      "priority": "required",
+      "requiredProperties": ["price", "priceCurrency", "availability"],
+      "recommendedProperties": ["url", "priceValidUntil", "shippingDetails", "hasMerchantReturnPolicy"],
+      "rationale": "Supplies real-time price currency, stock availability, and return guarantees that drive buyer conversion."
+    },
+    {
+      "type": "BreadcrumbList",
+      "priority": "recommended",
+      "requiredProperties": ["itemListElement"],
+      "recommendedProperties": ["name"],
+      "rationale": "Clarifies category taxonomy for both search crawlers and generative shopping assistants."
+    },
+    {
+      "type": "Organization",
+      "priority": "recommended",
+      "requiredProperties": ["name", "url"],
+      "recommendedProperties": ["logo", "sameAs", "contactPoint"],
+      "rationale": "Verifies merchant legitimacy and customer support channels."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Permit AI shopping and search crawlers on catalog, collection, and PDP routes while disallowing checkout, cart, account, and faceted-filter query traps.",
+    "llmsTxtGuidance": "Expose top-level collection links, flagship product guides, sizing charts, shipping/return policy URLs, and wholesale info in /llms.txt.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow",
+      "Bytespider": "optional"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "ecom-product-schema",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Deploy complete Product + Offer JSON-LD with live price and availability",
+      "businessImpact": "AI shopping engines skip stores whose pricing, currency, and in-stock status cannot be verified deterministically via structured data.",
+      "fixSteps": [
+        "Inject Product JSON-LD containing name, sku, brand, image, and nested Offer (price, priceCurrency, availability).",
+        "Add aggregateRating and merchant return policy fields whenever verified review counts exist.",
+        "Ensure JSON-LD price always matches visible PDP HTML to prevent trust downgrades."
+      ],
+      "snippetHint": "Use schema.org/InStock or schema.org/OutOfStock URIs inside offers.availability."
+    },
+    {
+      "id": "ecom-image-alt",
+      "issueKey": "low_image_alt_coverage",
+      "severity": "warning",
+      "headline": "Write descriptive product alt attributes across gallery images",
+      "businessImpact": "Missing alt text reduces visual search traffic, harms accessibility compliance, and removes material/color cues used by multimodal AI crawlers.",
+      "fixSteps": [
+        "Include product name, variant color, material, and viewing angle in every primary PDP image alt attribute.",
+        "Keep purely decorative UI icons marked with empty alt attributes and aria-hidden where appropriate."
+      ],
+      "snippetHint": "Format primary product alt copy as: Brand + Product Name + Color/Material + Angle."
+    },
+    {
+      "id": "ecom-llms-catalog",
+      "issueKey": "missing_llms_txt",
+      "severity": "warning",
+      "headline": "Publish /llms.txt summarizing flagship categories and store policies",
+      "businessImpact": "Gives AI shopping assistants a curated index of best-sellers, sizing guides, and shipping guarantees without crawling thousands of filtered URLs.",
+      "fixSteps": [
+        "List top category hubs, flagship SKUs, sizing/care guides, and shipping/returns policy URLs at /llms.txt.",
+        "Keep links canonical without tracking parameters or session query strings."
+      ],
+      "snippetHint": "Organize /llms.txt into Collections, Best Sellers, Buyer Guides, and Store Policies."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 84,
+    "targetGeoScore": 78,
+    "idealWordCountRange": [200, 1800],
+    "minDirectAnswerParagraphs": 3
+  },
+  "updatedAt": "2026-12-07"
+}

@@ -1,0 +1,11 @@
+node_modules
+storage
+apify_storage
+crawlee_storage
+.git
+.github
+tests
+scripts/ego-assist-apify.mjs
+coverage
+*.log
+.DS_Store

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "slug": "developer-docs",
+  "name": "Developer Documentation",
+  "category": "Developer Tools",
+  "description": "Scoring profile designed for SDK docs, engineering guides, CLI references, and technical knowledge bases consumed heavily by coding agents, IDE copilots, and AI search.",
+  "weights": {
+    "geo": 0.45,
+    "structuredData": 0.25,
+    "technicalSeo": 0.3
+  },
+  "recommendedSchemas": [
+    {
+      "type": "TechArticle",
+      "priority": "required",
+      "requiredProperties": ["headline", "description"],
+      "recommendedProperties": ["author", "dateModified", "proficiencyLevel", "dependencies", "url"],
+      "rationale": "Marks technical tutorials and reference articles with version currency and proficiency metadata."
+    },
+    {
+      "type": "SoftwareSourceCode",
+      "priority": "recommended",
+      "requiredProperties": ["name", "codeRepository"],
+      "recommendedProperties": ["programmingLanguage", "runtimePlatform", "license", "version"],
+      "rationale": "Connects documentation directly to the canonical Git repository, language ecosystem, and release version."
+    },
+    {
+      "type": "BreadcrumbList",
+      "priority": "recommended",
+      "requiredProperties": ["itemListElement"],
+      "recommendedProperties": ["name"],
+      "rationale": "Preserves nested doc hierarchy (Guides -> SDK -> Methods) for accurate snippet context."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "bonus",
+      "requiredProperties": ["mainEntity"],
+      "recommendedProperties": ["name"],
+      "rationale": "Surfaces troubleshooting and migration Q&A cleanly in AI developer answers."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Developer documentation gains maximum adoption when fully readable by AI coding assistants and search bots. Keep public docs open and pair them with /llms.txt and /llms-full.txt.",
+    "llmsTxtGuidance": "Provide both /llms.txt (curated quickstart, CLI, API, and migration index) and /llms-full.txt (clean concatenated markdown reference for IDE and agent context windows).",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow",
+      "Bytespider": "optional"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "docs-llms-full-pair",
+      "issueKey": "missing_llms_txt",
+      "severity": "critical",
+      "headline": "Ship both /llms.txt and /llms-full.txt from your docs build pipeline",
+      "businessImpact": "Coding agents and LLM search tools strongly prefer sites offering clean markdown manifests over heavy SPA navigation shells, directly increasing SDK adoption.",
+      "fixSteps": [
+        "Generate /llms.txt automatically at build time grouping Quickstart, Core Concepts, API Reference, and Changelog links.",
+        "Emit /llms-full.txt containing plain markdown text of core documentation pages without sidebar chrome.",
+        "Verify both endpoints return HTTP 200 with text/plain or text/markdown content types."
+      ],
+      "snippetHint": "Keep /llms.txt concise under 10 KB and point coding assistants to raw markdown or /llms-full.txt for deep context."
+    },
+    {
+      "id": "docs-heading-hierarchy",
+      "issueKey": "weak_heading_hierarchy",
+      "severity": "warning",
+      "headline": "Enforce strict H1 -> H2 -> H3 semantic outline on every docs page",
+      "businessImpact": "Skipped heading levels and duplicate H1 tags cause chunking pipelines in RAG and AI search systems to split code examples away from their method explanations.",
+      "fixSteps": [
+        "Ensure exactly one H1 matches the guide title and never use H1 for sidebar headers.",
+        "Use H2 for top-level tasks and H3 for options, parameters, and return formats without skipping heading levels."
+      ],
+      "snippetHint": "Add a markdown lint rule preventing multiple H1s and skipped heading increments."
+    },
+    {
+      "id": "docs-tech-article-schema",
+      "issueKey": "missing_recommended_schema",
+      "severity": "warning",
+      "headline": "Add TechArticle JSON-LD with dateModified and canonical URL",
+      "businessImpact": "Explicit freshness timestamps help AI engines distinguish current v3/v4 guides from outdated legacy tutorials.",
+      "fixSteps": [
+        "Inject TechArticle JSON-LD in the documentation layout template using git commit timestamps for dateModified.",
+        "Include BreadcrumbList markup matching your sidebar hierarchy."
+      ],
+      "snippetHint": "Populate headline, description, dateModified, and proficiencyLevel dynamically from frontmatter."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 88,
+    "targetGeoScore": 90,
+    "idealWordCountRange": [400, 4500],
+    "minDirectAnswerParagraphs": 5
+  },
+  "updatedAt": "2026-12-07"
+}

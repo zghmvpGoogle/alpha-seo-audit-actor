@@ -1,0 +1,71 @@
+{
+  "title": "AI Search (GEO) & Technical SEO Auditor Input",
+  "description": "Configure target URLs, crawl budget, vertical industry profile, and AI search readiness checks.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "One or more website URLs to crawl and audit. Same-origin internal links are discovered automatically up to maxPages.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://zghmvpgoogle.github.io/alpha-radar-hub/"
+        }
+      ]
+    },
+    "maxPages": {
+      "title": "Max pages to audit",
+      "type": "integer",
+      "description": "Maximum number of pages to crawl per run (1 to 200). Uses lightweight CheerioCrawler for minimal memory usage.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "industryProfile": {
+      "title": "Industry profile",
+      "type": "string",
+      "description": "Vertical-specific scoring weights, recommended Schema.org types, and AI crawler policy benchmarks.",
+      "editor": "select",
+      "default": "b2b-saas",
+      "enum": [
+        "b2b-saas",
+        "ecommerce-store",
+        "developer-docs",
+        "ai-tool-directory",
+        "content-blog",
+        "api-platform"
+      ],
+      "enumTitles": [
+        "B2B SaaS & Software",
+        "E-commerce Store",
+        "Developer Documentation",
+        "AI Tool Directory & Hub",
+        "Content & Editorial Blog",
+        "API & Developer Platform"
+      ]
+    },
+    "checkLlmsTxt": {
+      "title": "Check /llms.txt & /llms-full.txt",
+      "type": "boolean",
+      "description": "Fetch and grade root /llms.txt and /llms-full.txt files for AI answer engine discoverability and markdown link structure.",
+      "default": true
+    },
+    "checkAiCrawlersRobots": {
+      "title": "Check AI crawlers in robots.txt",
+      "type": "boolean",
+      "description": "Parse /robots.txt Allow/Disallow directives for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, and Bytespider.",
+      "default": true
+    },
+    "generateHtmlReport": {
+      "title": "Generate self-contained HTML report",
+      "type": "boolean",
+      "description": "Save a standalone, zero-dependency executive audit dashboard to Key-Value Store as REPORT.html with copy-paste fix templates.",
+      "default": true
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

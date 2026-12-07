@@ -1,0 +1,119 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "Page URL"
+      },
+      "overallScore": {
+        "type": "number",
+        "title": "Overall Score (0-100)"
+      },
+      "geoScore": {
+        "type": "number",
+        "title": "GEO / AI Search Score (0-100)"
+      },
+      "structuredDataScore": {
+        "type": "number",
+        "title": "Structured Data Score (0-100)"
+      },
+      "technicalSeoScore": {
+        "type": "number",
+        "title": "Technical SEO Score (0-100)"
+      },
+      "hasLlmsTxt": {
+        "type": "boolean",
+        "title": "Has /llms.txt"
+      },
+      "blockedAiBots": {
+        "type": "array",
+        "title": "Blocked AI Crawlers",
+        "items": {
+          "type": "string"
+        }
+      },
+      "criticalCount": {
+        "type": "integer",
+        "title": "Critical Issues"
+      },
+      "topAction": {
+        "type": "string",
+        "title": "Top Recommended Action"
+      }
+    },
+    "required": [
+      "url",
+      "overallScore",
+      "geoScore",
+      "structuredDataScore",
+      "technicalSeoScore",
+      "hasLlmsTxt",
+      "blockedAiBots",
+      "criticalCount",
+      "topAction"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "AI-SEO & GEO Audit Overview",
+      "description": "Page-level AI Search (GEO), JSON-LD Schema.org, and Technical SEO readiness scores with top priority actions.",
+      "transformation": {
+        "fields": [
+          "url",
+          "overallScore",
+          "geoScore",
+          "structuredDataScore",
+          "technicalSeoScore",
+          "hasLlmsTxt",
+          "blockedAiBots",
+          "criticalCount",
+          "topAction"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "overallScore": {
+            "label": "Overall",
+            "format": "number"
+          },
+          "geoScore": {
+            "label": "GEO Score",
+            "format": "number"
+          },
+          "structuredDataScore": {
+            "label": "Schema Score",
+            "format": "number"
+          },
+          "technicalSeoScore": {
+            "label": "Tech SEO",
+            "format": "number"
+          },
+          "hasLlmsTxt": {
+            "label": "llms.txt",
+            "format": "boolean"
+          },
+          "blockedAiBots": {
+            "label": "Blocked AI Bots",
+            "format": "array"
+          },
+          "criticalCount": {
+            "label": "Critical Issues",
+            "format": "number"
+          },
+          "topAction": {
+            "label": "Top Action",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

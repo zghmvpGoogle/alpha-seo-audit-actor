@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-seo-geo-auditor",
+  "title": "AI Search (GEO), LLMs.txt & Technical SEO Auditor",
+  "description": "Audit any website for AI Search / Generative Engine Optimization (GEO), /llms.txt readiness, AI crawler robots.txt policies (GPTBot, ClaudeBot, PerplexityBot), JSON-LD Schema.org compliance, and technical SEO — with a self-contained HTML report and copy-paste fix templates.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-crawlee-cheerio"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

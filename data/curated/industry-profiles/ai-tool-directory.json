@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "slug": "ai-tool-directory",
+  "name": "AI Tool Directory & Hub",
+  "category": "AI Ecosystem & Comparison",
+  "description": "Scoring profile tailored for AI tool directories, LLM/GPU cost calculators, benchmark hubs, and curated resource catalogs aiming to become primary citation sources for AI assistants.",
+  "weights": {
+    "geo": 0.45,
+    "structuredData": 0.3,
+    "technicalSeo": 0.25
+  },
+  "recommendedSchemas": [
+    {
+      "type": "ItemList",
+      "priority": "required",
+      "requiredProperties": ["itemListElement"],
+      "recommendedProperties": ["name", "numberOfItems", "description"],
+      "rationale": "Exposes ranked comparisons, tool directories, and benchmark tables in machine-readable list order."
+    },
+    {
+      "type": "WebApplication",
+      "priority": "required",
+      "requiredProperties": ["name", "applicationCategory"],
+      "recommendedProperties": ["url", "operatingSystem", "offers", "description", "featureList"],
+      "rationale": "Identifies interactive calculators, cost estimators, and web utilities inside AI hubs."
+    },
+    {
+      "type": "Dataset",
+      "priority": "recommended",
+      "requiredProperties": ["name", "description"],
+      "recommendedProperties": ["url", "license", "creator", "dateModified", "distribution"],
+      "rationale": "Helps LLMs and search engines recognize curated pricing matrices, GPU benchmarks, and model directories as authoritative structured data."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "recommended",
+      "requiredProperties": ["mainEntity"],
+      "recommendedProperties": ["name"],
+      "rationale": "Answers high-intent AI pricing and model-selection questions directly for generative citations."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Openly welcome all search and AI citation crawlers so benchmark tables, calculators, and curated comparisons become reference citations across ChatGPT, Perplexity, and Claude.",
+    "llmsTxtGuidance": "Publish a rich /llms.txt cataloging each calculator, benchmark dataset, model pricing table, and methodology guide with direct URLs and update cadence.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow",
+      "Bytespider": "allow-with-attribution"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "hub-llms-index",
+      "issueKey": "missing_llms_txt",
+      "severity": "critical",
+      "headline": "Publish /llms.txt indexing every calculator, dataset, and comparison guide",
+      "businessImpact": "Directories without /llms.txt lose citation authority when users ask AI assistants for current model pricing, GPU costs, or curated AI tools.",
+      "fixSteps": [
+        "Create /llms.txt at the domain root listing the hub mission, update frequency, and direct markdown links to every tool and comparison page.",
+        "Include /llms-full.txt summarizing key pricing methodologies and canonical dataset descriptions."
+      ],
+      "snippetHint": "Group /llms.txt by Calculators, Comparisons, Curated Datasets, and Methodology."
+    },
+    {
+      "id": "hub-itemlist-webapp-schema",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Add WebApplication, ItemList, and Dataset JSON-LD markup",
+      "businessImpact": "Interactive hubs rendered with minimal semantic markup look like generic pages to crawlers unless tools and ranked lists are declared via Schema.org.",
+      "fixSteps": [
+        "Declare WebApplication JSON-LD on interactive calculator and utility pages.",
+        "Add ItemList or Dataset JSON-LD on directory indexes and pricing comparison tables with dateModified."
+      ],
+      "snippetHint": "Combine WebApplication and ItemList in a single @graph array on the main hub page."
+    },
+    {
+      "id": "hub-signal-to-noise",
+      "issueKey": "low_geo_citability",
+      "severity": "warning",
+      "headline": "Pair interactive widgets with factual summary copy and clear H2 sections",
+      "businessImpact": "Pure client-side widgets with little static prose give HTML crawlers almost no citable facts about benchmarks, formulas, or tool recommendations.",
+      "fixSteps": [
+        "Include concise static summary paragraphs explaining key takeaways, calculation formulas, and top tool recommendations directly in the initial HTML.",
+        "Use semantic headings (H1 -> H2 -> H3) and concise bullet comparisons so Cheerio and AI crawlers capture high-signal text."
+      ],
+      "snippetHint": "Add a short Key Takeaways and Methodology section rendered in static HTML above or below interactive controls."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 86,
+    "targetGeoScore": 88,
+    "idealWordCountRange": [300, 3200],
+    "minDirectAnswerParagraphs": 4
+  },
+  "updatedAt": "2026-12-07"
+}
