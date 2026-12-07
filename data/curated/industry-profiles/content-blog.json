@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "slug": "content-blog",
+  "name": "Content & Editorial Blog",
+  "category": "Publishing & Media",
+  "description": "Scoring profile for B2B blogs, research newsletters, editorial publications, and thought-leadership hubs maximizing organic search rankings and verifiable AI attribution.",
+  "weights": {
+    "geo": 0.35,
+    "structuredData": 0.3,
+    "technicalSeo": 0.35
+  },
+  "recommendedSchemas": [
+    {
+      "type": "Article",
+      "priority": "required",
+      "requiredProperties": ["headline", "author", "datePublished"],
+      "recommendedProperties": ["dateModified", "image", "publisher", "description", "mainEntityOfPage"],
+      "rationale": "Establishes author provenance, publication freshness, and editorial attribution for search and AI citations."
+    },
+    {
+      "type": "BlogPosting",
+      "priority": "recommended",
+      "requiredProperties": ["headline", "author", "datePublished"],
+      "recommendedProperties": ["dateModified", "wordCount", "keywords", "image"],
+      "rationale": "Specializes editorial blog posts with topical keywords and structured metadata."
+    },
+    {
+      "type": "Person",
+      "priority": "recommended",
+      "requiredProperties": ["name"],
+      "recommendedProperties": ["url", "sameAs", "jobTitle", "worksFor"],
+      "rationale": "Reinforces E-E-A-T author authority and links writers to recognized external profiles."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "bonus",
+      "requiredProperties": ["mainEntity"],
+      "recommendedProperties": ["name"],
+      "rationale": "Captures structured summary Q&A blocks at the end of long-form guides."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Allow attribution-focused AI search crawlers (OAI-SearchBot, PerplexityBot, ClaudeBot) to drive referral traffic while deciding training-crawler access per editorial licensing policy.",
+    "llmsTxtGuidance": "Expose pillar articles, topic hubs, author bios, and canonical research reports in /llms.txt so AI search cites original reporting accurately.",
+    "bots": {
+      "GPTBot": "optional",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow-with-attribution",
+      "PerplexityBot": "allow",
+      "Google-Extended": "optional",
+      "Bytespider": "monitor"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "blog-article-attribution",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Add Article/BlogPosting JSON-LD with verified author and dates",
+      "businessImpact": "Articles lacking author, publisher, and dateModified signals lose credibility in both Google Discover and AI citation ranking.",
+      "fixSteps": [
+        "Include Article or BlogPosting JSON-LD with headline, author (Person with url/sameAs), datePublished, dateModified, and publisher.",
+        "Ensure the main featured image is at least 1200px wide and declared in both JSON-LD and og:image."
+      ],
+      "snippetHint": "Populate dateModified whenever substantive statistics or recommendations are updated."
+    },
+    {
+      "id": "blog-social-meta",
+      "issueKey": "incomplete_social_meta",
+      "severity": "warning",
+      "headline": "Complete OpenGraph and Twitter Card tags for shareable previews",
+      "businessImpact": "Missing og:image or twitter:card tags degrade click-through rates across Slack, X, LinkedIn, and newsletter syndication.",
+      "fixSteps": [
+        "Declare og:title, og:description, og:image, og:type=article, and canonical og:url in the document head.",
+        "Add twitter:card=summary_large_image along with twitter:title, twitter:description, and twitter:image."
+      ],
+      "snippetHint": "Generate deterministic 1200x630 OpenGraph preview cards per article."
+    },
+    {
+      "id": "blog-direct-summary",
+      "issueKey": "low_geo_citability",
+      "severity": "warning",
+      "headline": "Add a concise TL;DR and factual subhead takeaways",
+      "businessImpact": "Long narrative intros bury key data points and lower the chance that AI answer engines quote your research with attribution.",
+      "fixSteps": [
+        "Place a 2-to-3 sentence Key Takeaways summary near the top of every pillar post.",
+        "Include clear statistics, named entities, and descriptive H2/H3 section headings."
+      ],
+      "snippetHint": "Start major sections with a standalone declarative takeaway sentence before elaborating."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 85,
+    "targetGeoScore": 82,
+    "idealWordCountRange": [600, 3500],
+    "minDirectAnswerParagraphs": 5
+  },
+  "updatedAt": "2026-12-07"
+}

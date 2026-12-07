@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "slug": "api-platform",
+  "name": "API & Developer Platform",
+  "category": "Infrastructure & APIs",
+  "description": "Scoring profile for REST/GraphQL/MCP API platforms, cloud infrastructure providers, and programmable developer products discovered via LLM agents and technical search.",
+  "weights": {
+    "geo": 0.45,
+    "structuredData": 0.3,
+    "technicalSeo": 0.25
+  },
+  "recommendedSchemas": [
+    {
+      "type": "APIReference",
+      "priority": "required",
+      "requiredProperties": ["headline", "description"],
+      "recommendedProperties": ["assemblyVersion", "executableLibraryName", "programmingModel", "targetPlatform", "url"],
+      "rationale": "Explicitly marks API endpoint specifications and SDK references for technical search and coding agents."
+    },
+    {
+      "type": "SoftwareApplication",
+      "priority": "required",
+      "requiredProperties": ["name", "applicationCategory"],
+      "recommendedProperties": ["offers", "operatingSystem", "softwareVersion", "url", "description"],
+      "rationale": "Communicates API pricing model, free tier limits, and platform capabilities to buyer-research AI tools."
+    },
+    {
+      "type": "Organization",
+      "priority": "recommended",
+      "requiredProperties": ["name", "url"],
+      "recommendedProperties": ["logo", "sameAs", "contactPoint"],
+      "rationale": "Establishes vendor trust, status page linkage, and developer support authority."
+    },
+    {
+      "type": "TechArticle",
+      "priority": "bonus",
+      "requiredProperties": ["headline", "description"],
+      "recommendedProperties": ["dateModified", "proficiencyLevel"],
+      "rationale": "Supports integration cookbooks, authentication tutorials, and rate-limit guides."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Keep public API overview, OpenAPI/MCP discovery docs, pricing, and SDK references fully open to AI search and coding crawlers while protecting authenticated dashboard and API key consoles.",
+    "llmsTxtGuidance": "Expose /llms.txt linking authentication guide, OpenAPI/JSON schema URL, rate limits, pricing per 1k calls, SDK install commands, and /llms-full.txt.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow",
+      "Bytespider": "optional"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "api-llms-openapi",
+      "issueKey": "missing_llms_txt",
+      "severity": "critical",
+      "headline": "Publish /llms.txt linking OpenAPI specs, auth flow, and pricing",
+      "businessImpact": "AI coding assistants evaluate APIs by reading /llms.txt and machine-readable specs first; missing manifests cause agents to recommend competing APIs.",
+      "fixSteps": [
+        "Publish /llms.txt with direct links to Quickstart, Authentication, OpenAPI YAML/JSON, Rate Limits, Error Codes, and Pricing.",
+        "Add /llms-full.txt with copy-ready curl and JavaScript/Python SDK snippets."
+      ],
+      "snippetHint": "Link your canonical openapi.json or mcp manifest directly under an API Specifications section in /llms.txt."
+    },
+    {
+      "id": "api-reference-schema",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Embed APIReference and SoftwareApplication JSON-LD",
+      "businessImpact": "Without structured schema, API endpoints and pricing tiers are frequently hallucinated or omitted in developer comparison answers.",
+      "fixSteps": [
+        "Include APIReference JSON-LD on endpoint reference pages with assemblyVersion and targetPlatform.",
+        "Add SoftwareApplication JSON-LD on product and pricing pages with accurate free/paid Offer details."
+      ],
+      "snippetHint": "Include API version numbers and supported SDK runtimes inside your JSON-LD payload."
+    },
+    {
+      "id": "api-crawler-access",
+      "issueKey": "blocked_ai_crawlers",
+      "severity": "critical",
+      "headline": "Ensure AI coding and search crawlers can index public API docs",
+      "businessImpact": "Overly broad robots.txt disallows prevent ClaudeBot, GPTBot, and PerplexityBot from indexing new endpoint versions and deprecation notices.",
+      "fixSteps": [
+        "Allow public /docs/, /reference/, and /pricing/ paths for GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot.",
+        "Keep /console/, /billing/, and /keys/ disallowed."
+      ],
+      "snippetHint": "Audit root /robots.txt after every reverse-proxy or WAF deployment."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 87,
+    "targetGeoScore": 90,
+    "idealWordCountRange": [350, 4000],
+    "minDirectAnswerParagraphs": 4
+  },
+  "updatedAt": "2026-12-07"
+}

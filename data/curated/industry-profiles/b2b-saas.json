@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "slug": "b2b-saas",
+  "name": "B2B SaaS & Software",
+  "category": "Software & Cloud",
+  "description": "Scoring profile tuned for B2B SaaS landing pages, pricing hubs, comparison pages, and product feature catalogs competing for ChatGPT, Perplexity, and Claude buyer-intent citations.",
+  "weights": {
+    "geo": 0.4,
+    "structuredData": 0.3,
+    "technicalSeo": 0.3
+  },
+  "recommendedSchemas": [
+    {
+      "type": "SoftwareApplication",
+      "priority": "required",
+      "requiredProperties": ["name", "applicationCategory", "operatingSystem"],
+      "recommendedProperties": ["offers", "description", "url", "featureList", "aggregateRating"],
+      "rationale": "Signals pricing tier structure, deployment surface, and product category directly to AI answer engines and search rich results."
+    },
+    {
+      "type": "Organization",
+      "priority": "required",
+      "requiredProperties": ["name", "url"],
+      "recommendedProperties": ["logo", "sameAs", "contactPoint", "description"],
+      "rationale": "Establishes authoritative brand entity disambiguation across LLM knowledge graphs and brand queries."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "recommended",
+      "requiredProperties": ["mainEntity"],
+      "recommendedProperties": ["name", "description"],
+      "rationale": "Exposes concise buyer-objection answers (security, pricing, integrations, SOC2) ready for zero-click AI citation."
+    },
+    {
+      "type": "WebSite",
+      "priority": "bonus",
+      "requiredProperties": ["name", "url"],
+      "recommendedProperties": ["potentialAction", "description"],
+      "rationale": "Anchors canonical domain identity and site-wide search entrypoints."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Allow live search and citation bots (OAI-SearchBot, PerplexityBot, ClaudeBot, GPTBot) across marketing, docs, and pricing pages while keeping authenticated app routes disallowed.",
+    "llmsTxtGuidance": "Publish /llms.txt listing product overview, pricing summary, integration list, security compliance URL, and documentation index with concise markdown descriptions.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow-with-attribution",
+      "Bytespider": "optional"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "saas-llms-manifest",
+      "issueKey": "missing_llms_txt",
+      "severity": "critical",
+      "headline": "Publish a structured /llms.txt buyer-discovery manifest",
+      "businessImpact": "Without /llms.txt, AI assistants must guess pricing, positioning, and core product URLs from noisy navigation chrome, reducing citation share on vendor shortlists.",
+      "fixSteps": [
+        "Create a UTF-8 markdown file at your site root /llms.txt starting with an H1 brand title and a one-sentence value proposition blockquote.",
+        "Add H2 sections for Core Product, Pricing, Integrations, Security, and Documentation with concise [Title](URL): summary bullet links.",
+        "Add /llms-full.txt summarizing key feature specs and pricing tiers in clean plain markdown."
+      ],
+      "snippetHint": "Use the auto-generated llms.txt block in the HTML report and link your pricing, docs, and security pages."
+    },
+    {
+      "id": "saas-software-schema",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Add SoftwareApplication + Organization JSON-LD on core landing pages",
+      "businessImpact": "Missing product entity markup causes LLMs and search engines to misclassify pricing models, deployment platforms, and competitor comparisons.",
+      "fixSteps": [
+        "Embed a valid application/ld+json graph containing SoftwareApplication and Organization nodes.",
+        "Include accurate applicationCategory, operatingSystem, offers (priceCurrency, price), and sameAs profiles.",
+        "Validate the serialized JSON-LD payload in CI so malformed commas or trailing comments never ship to production."
+      ],
+      "snippetHint": "Copy the tailored SoftwareApplication JSON-LD starter from the report and fill in your live pricing tier."
+    },
+    {
+      "id": "saas-ai-crawler-unblock",
+      "issueKey": "blocked_ai_crawlers",
+      "severity": "critical",
+      "headline": "Unblock search-citation AI crawlers in /robots.txt",
+      "businessImpact": "Blocking OAI-SearchBot, PerplexityBot, or ClaudeBot removes your public SaaS pages from live AI buyer-research citations while competitors stay visible.",
+      "fixSteps": [
+        "Review Disallow rules in /robots.txt for OAI-SearchBot, PerplexityBot, ClaudeBot, and GPTBot.",
+        "Explicitly allow public marketing, pricing, changelog, and documentation paths while disallowing /app/, /admin/, and private user workspaces.",
+        "Re-run the audit to confirm zero unintentional blocks on citation crawlers."
+      ],
+      "snippetHint": "Add dedicated User-agent blocks with Allow: / and Disallow: /app/ for OAI-SearchBot, PerplexityBot, and ClaudeBot."
+    },
+    {
+      "id": "saas-direct-answers",
+      "issueKey": "low_geo_citability",
+      "severity": "warning",
+      "headline": "Increase citable direct-answer paragraphs and semantic heading clarity",
+      "businessImpact": "Vague hero slogans without factual summary paragraphs prevent generative engines from extracting verifiable claims about what your SaaS does.",
+      "fixSteps": [
+        "Use a single descriptive H1 and structure H2/H3 headings around concrete buyer questions (What it solves, Pricing, Integrations, Deployment).",
+        "Follow each H2 with a 40-to-80-word factual summary sentence stating target users, measurable outcomes, and supported stacks."
+      ],
+      "snippetHint": "Lead key feature sections with crisp subject-verb-outcome statements and comparison tables."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 85,
+    "targetGeoScore": 84,
+    "idealWordCountRange": [350, 2800],
+    "minDirectAnswerParagraphs": 4
+  },
+  "updatedAt": "2026-12-07"
+}
