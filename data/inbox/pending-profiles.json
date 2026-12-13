@@ -21,7 +21,7 @@
         "Collection pagination canonicalization and filter crawl traps",
         "AI shopping assistant discovery via /llms.txt collection summaries"
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "slug": "nextjs-saas-landing",
@@ -41,7 +41,7 @@
         "Pricing and comparison table direct-answer citability",
         "OpenGraph dynamic card completeness across landing routes"
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "slug": "b2b-fintech-platform",
@@ -61,7 +61,7 @@
         "API and webhook documentation discoverability in /llms.txt",
         "Strict canonical and social preview hygiene across regional locales"
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "slug": "cybersecurity-vendor",
@@ -81,7 +81,7 @@
         "Threat research report attribution and Article/TechArticle schema freshness",
         "Trust center and compliance certification citability"
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "slug": "local-medical-clinic",
@@ -101,7 +101,7 @@
         "Plain-language treatment Q&A structured for safe AI health citations",
         "Mobile viewport, canonical, and accessible image alt coverage"
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "slug": "legal-services-firm",

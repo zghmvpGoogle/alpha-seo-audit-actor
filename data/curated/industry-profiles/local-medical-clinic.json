@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "slug": "local-medical-clinic",
+  "name": "Medical & Dental Clinic",
+  "category": "Healthcare & Local Services",
+  "description": "Scoring profile for medical and dental clinic sites that need accurate location, practitioner, and service facts so AI assistants refer patients to the right office and do not invent credentials.",
+  "weights": {
+    "geo": 0.33,
+    "structuredData": 0.4,
+    "technicalSeo": 0.27
+  },
+  "recommendedSchemas": [
+    {
+      "type": "MedicalClinic",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "address",
+        "telephone"
+      ],
+      "recommendedProperties": [
+        "medicalSpecialty",
+        "openingHours",
+        "url",
+        "geo"
+      ],
+      "rationale": "Records the public clinic name, location, phone, and specialty that local assistants must repeat exactly."
+    },
+    {
+      "type": "Physician",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "medicalSpecialty"
+      ],
+      "recommendedProperties": [
+        "affiliation",
+        "address",
+        "url",
+        "honorificSuffix"
+      ],
+      "rationale": "Ties each practitioner to a specialty and to the clinic so biographies are not collapsed into an anonymous team grid."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "recommended",
+      "requiredProperties": [
+        "mainEntity"
+      ],
+      "recommendedProperties": [
+        "name",
+        "description"
+      ],
+      "rationale": "Holds hours, insurance, and new-patient answers that must stay consistent with the contact page."
+    },
+    {
+      "type": "LocalBusiness",
+      "priority": "recommended",
+      "requiredProperties": [
+        "name",
+        "address",
+        "telephone"
+      ],
+      "recommendedProperties": [
+        "openingHours",
+        "geo",
+        "url",
+        "image"
+      ],
+      "rationale": "Gives multi-location brands a parent business entity while each office keeps its own clinic markup."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Allow citation crawlers on public location, provider, and patient-education pages so nearby patients can discover the clinic. Keep portals and billing endpoints disallowed, and treat bulk training crawlers as optional.",
+    "llmsTxtGuidance": "Publish /llms.txt listing each location with address, phone, specialty, and booking URL, plus links to insurance, new-patient, and provider biography pages. Summaries must match the visible name, address, and phone and must not add services the clinic does not offer.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow-with-attribution",
+      "Bytespider": "optional"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "clinic-nap-schema",
+      "issueKey": "incomplete_schema_properties",
+      "severity": "critical",
+      "headline": "Match clinic name, address, phone, and hours in JSON-LD",
+      "businessImpact": "Conflicting name, address, phone, or hours causes map results and AI referrals to send patients to the wrong door or a closed office.",
+      "fixSteps": [
+        "Mark each location with MedicalClinic JSON-LD whose name, street address, telephone, and opening hours match the visible page.",
+        "Add geo coordinates for the public entrance and a url that canonicalizes to that location page.",
+        "Remove retired locations from structured data on the same day the old URL is redirected."
+      ],
+      "snippetHint": "Use a postal address with street, city, region, and postal code, plus the telephone in the same format shown in the header."
+    },
+    {
+      "id": "clinic-physician-entity",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Publish practitioner credentials as Physician entities",
+      "businessImpact": "Assistants invent specialties and titles when biography pages lack a practitioner entity tied to the clinic.",
+      "fixSteps": [
+        "Add Physician JSON-LD on each biography with name, medicalSpecialty, and affiliation pointing at the clinic.",
+        "Keep honorifics and certifications identical in the visible biography and the structured data.",
+        "Link the biography URL as the canonical person page rather than only a shared team grid."
+      ],
+      "snippetHint": "Set affiliation to the clinic name and url, and list only medicalSpecialty values the clinician actually practices."
+    },
+    {
+      "id": "clinic-service-answers",
+      "issueKey": "low_geo_citability",
+      "severity": "warning",
+      "headline": "Write plain-language service answers with a clear care boundary",
+      "businessImpact": "Slogans without service facts lead assistants to overstate treatments or omit the conditions a clinic does not see.",
+      "fixSteps": [
+        "Follow each service H2 with a short paragraph naming who the visit is for, which location offers it, and how to book.",
+        "Add an FAQ for hours, insurance, new patients, and what to bring, using the same facts as the contact page.",
+        "State on education pages that they are general information and that care decisions happen with the clinician."
+      ],
+      "snippetHint": "Use one H1 per location page, then H2 headings for Services, Providers, Hours, and Insurance, each with a direct factual answer."
+    },
+    {
+      "id": "clinic-mobile-canonical",
+      "issueKey": "missing_viewport",
+      "severity": "warning",
+      "headline": "Fix mobile viewport, canonicals, and image text alternatives",
+      "businessImpact": "Location pages fail local discovery when the viewport is missing, office photos have no text alternative, or duplicate URLs compete.",
+      "fixSteps": [
+        "Set a device-width viewport, a self-referencing canonical, and a unique title and meta description on every location URL.",
+        "Write text alternatives for provider portraits and office photos that name the person or the clinic and city."
+      ],
+      "snippetHint": "Describe the image content, such as the clinic exterior on a named street, instead of leaving the alternative empty or repeating the file name."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 88,
+    "targetGeoScore": 84,
+    "idealWordCountRange": [
+      350,
+      1600
+    ],
+    "minDirectAnswerParagraphs": 4
+  },
+  "updatedAt": "2026-12-12"
+}

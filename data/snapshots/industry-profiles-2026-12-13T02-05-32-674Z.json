@@ -1,0 +1,1542 @@
+{
+  "ai-tool-directory.json": {
+    "schemaVersion": 1,
+    "slug": "ai-tool-directory",
+    "name": "AI Tool Directory & Hub",
+    "category": "AI Ecosystem & Comparison",
+    "description": "Scoring profile tailored for AI tool directories, LLM/GPU cost calculators, benchmark hubs, and curated resource catalogs aiming to become primary citation sources for AI assistants.",
+    "weights": {
+      "geo": 0.45,
+      "structuredData": 0.3,
+      "technicalSeo": 0.25
+    },
+    "recommendedSchemas": [
+      {
+        "type": "ItemList",
+        "priority": "required",
+        "requiredProperties": [
+          "itemListElement"
+        ],
+        "recommendedProperties": [
+          "name",
+          "numberOfItems",
+          "description"
+        ],
+        "rationale": "Exposes ranked comparisons, tool directories, and benchmark tables in machine-readable list order."
+      },
+      {
+        "type": "WebApplication",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "applicationCategory"
+        ],
+        "recommendedProperties": [
+          "url",
+          "operatingSystem",
+          "offers",
+          "description",
+          "featureList"
+        ],
+        "rationale": "Identifies interactive calculators, cost estimators, and web utilities inside AI hubs."
+      },
+      {
+        "type": "Dataset",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name",
+          "description"
+        ],
+        "recommendedProperties": [
+          "url",
+          "license",
+          "creator",
+          "dateModified",
+          "distribution"
+        ],
+        "rationale": "Helps LLMs and search engines recognize curated pricing matrices, GPU benchmarks, and model directories as authoritative structured data."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "recommended",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name"
+        ],
+        "rationale": "Answers high-intent AI pricing and model-selection questions directly for generative citations."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Openly welcome all search and AI citation crawlers so benchmark tables, calculators, and curated comparisons become reference citations across ChatGPT, Perplexity, and Claude.",
+      "llmsTxtGuidance": "Publish a rich /llms.txt cataloging each calculator, benchmark dataset, model pricing table, and methodology guide with direct URLs and update cadence.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow",
+        "Bytespider": "allow-with-attribution"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "hub-llms-index",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Publish /llms.txt indexing every calculator, dataset, and comparison guide",
+        "businessImpact": "Directories without /llms.txt lose citation authority when users ask AI assistants for current model pricing, GPU costs, or curated AI tools.",
+        "fixSteps": [
+          "Create /llms.txt at the domain root listing the hub mission, update frequency, and direct markdown links to every tool and comparison page.",
+          "Include /llms-full.txt summarizing key pricing methodologies and canonical dataset descriptions."
+        ],
+        "snippetHint": "Group /llms.txt by Calculators, Comparisons, Curated Datasets, and Methodology."
+      },
+      {
+        "id": "hub-itemlist-webapp-schema",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Add WebApplication, ItemList, and Dataset JSON-LD markup",
+        "businessImpact": "Interactive hubs rendered with minimal semantic markup look like generic pages to crawlers unless tools and ranked lists are declared via Schema.org.",
+        "fixSteps": [
+          "Declare WebApplication JSON-LD on interactive calculator and utility pages.",
+          "Add ItemList or Dataset JSON-LD on directory indexes and pricing comparison tables with dateModified."
+        ],
+        "snippetHint": "Combine WebApplication and ItemList in a single @graph array on the main hub page."
+      },
+      {
+        "id": "hub-signal-to-noise",
+        "issueKey": "low_geo_citability",
+        "severity": "warning",
+        "headline": "Pair interactive widgets with factual summary copy and clear H2 sections",
+        "businessImpact": "Pure client-side widgets with little static prose give HTML crawlers almost no citable facts about benchmarks, formulas, or tool recommendations.",
+        "fixSteps": [
+          "Include concise static summary paragraphs explaining key takeaways, calculation formulas, and top tool recommendations directly in the initial HTML.",
+          "Use semantic headings (H1 -> H2 -> H3) and concise bullet comparisons so Cheerio and AI crawlers capture high-signal text."
+        ],
+        "snippetHint": "Add a short Key Takeaways and Methodology section rendered in static HTML above or below interactive controls."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 86,
+      "targetGeoScore": 88,
+      "idealWordCountRange": [
+        300,
+        3200
+      ],
+      "minDirectAnswerParagraphs": 4
+    },
+    "updatedAt": "2026-12-07"
+  },
+  "api-platform.json": {
+    "schemaVersion": 1,
+    "slug": "api-platform",
+    "name": "API & Developer Platform",
+    "category": "Infrastructure & APIs",
+    "description": "Scoring profile for REST/GraphQL/MCP API platforms, cloud infrastructure providers, and programmable developer products discovered via LLM agents and technical search.",
+    "weights": {
+      "geo": 0.45,
+      "structuredData": 0.3,
+      "technicalSeo": 0.25
+    },
+    "recommendedSchemas": [
+      {
+        "type": "APIReference",
+        "priority": "required",
+        "requiredProperties": [
+          "headline",
+          "description"
+        ],
+        "recommendedProperties": [
+          "assemblyVersion",
+          "executableLibraryName",
+          "programmingModel",
+          "targetPlatform",
+          "url"
+        ],
+        "rationale": "Explicitly marks API endpoint specifications and SDK references for technical search and coding agents."
+      },
+      {
+        "type": "SoftwareApplication",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "applicationCategory"
+        ],
+        "recommendedProperties": [
+          "offers",
+          "operatingSystem",
+          "softwareVersion",
+          "url",
+          "description"
+        ],
+        "rationale": "Communicates API pricing model, free tier limits, and platform capabilities to buyer-research AI tools."
+      },
+      {
+        "type": "Organization",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "logo",
+          "sameAs",
+          "contactPoint"
+        ],
+        "rationale": "Establishes vendor trust, status page linkage, and developer support authority."
+      },
+      {
+        "type": "TechArticle",
+        "priority": "bonus",
+        "requiredProperties": [
+          "headline",
+          "description"
+        ],
+        "recommendedProperties": [
+          "dateModified",
+          "proficiencyLevel"
+        ],
+        "rationale": "Supports integration cookbooks, authentication tutorials, and rate-limit guides."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Keep public API overview, OpenAPI/MCP discovery docs, pricing, and SDK references fully open to AI search and coding crawlers while protecting authenticated dashboard and API key consoles.",
+      "llmsTxtGuidance": "Expose /llms.txt linking authentication guide, OpenAPI/JSON schema URL, rate limits, pricing per 1k calls, SDK install commands, and /llms-full.txt.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow",
+        "Bytespider": "optional"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "api-llms-openapi",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Publish /llms.txt linking OpenAPI specs, auth flow, and pricing",
+        "businessImpact": "AI coding assistants evaluate APIs by reading /llms.txt and machine-readable specs first; missing manifests cause agents to recommend competing APIs.",
+        "fixSteps": [
+          "Publish /llms.txt with direct links to Quickstart, Authentication, OpenAPI YAML/JSON, Rate Limits, Error Codes, and Pricing.",
+          "Add /llms-full.txt with copy-ready curl and JavaScript/Python SDK snippets."
+        ],
+        "snippetHint": "Link your canonical openapi.json or mcp manifest directly under an API Specifications section in /llms.txt."
+      },
+      {
+        "id": "api-reference-schema",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Embed APIReference and SoftwareApplication JSON-LD",
+        "businessImpact": "Without structured schema, API endpoints and pricing tiers are frequently hallucinated or omitted in developer comparison answers.",
+        "fixSteps": [
+          "Include APIReference JSON-LD on endpoint reference pages with assemblyVersion and targetPlatform.",
+          "Add SoftwareApplication JSON-LD on product and pricing pages with accurate free/paid Offer details."
+        ],
+        "snippetHint": "Include API version numbers and supported SDK runtimes inside your JSON-LD payload."
+      },
+      {
+        "id": "api-crawler-access",
+        "issueKey": "blocked_ai_crawlers",
+        "severity": "critical",
+        "headline": "Ensure AI coding and search crawlers can index public API docs",
+        "businessImpact": "Overly broad robots.txt disallows prevent ClaudeBot, GPTBot, and PerplexityBot from indexing new endpoint versions and deprecation notices.",
+        "fixSteps": [
+          "Allow public /docs/, /reference/, and /pricing/ paths for GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot.",
+          "Keep /console/, /billing/, and /keys/ disallowed."
+        ],
+        "snippetHint": "Audit root /robots.txt after every reverse-proxy or WAF deployment."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 87,
+      "targetGeoScore": 90,
+      "idealWordCountRange": [
+        350,
+        4000
+      ],
+      "minDirectAnswerParagraphs": 4
+    },
+    "updatedAt": "2026-12-07"
+  },
+  "b2b-fintech-platform.json": {
+    "schemaVersion": 1,
+    "slug": "b2b-fintech-platform",
+    "name": "B2B FinTech & Payments Platform",
+    "category": "Financial Technology",
+    "description": "Scoring profile for B2B payments, banking, and lending platforms whose buyers and AI assistants need citable fees, coverage regions, compliance posture, and API entry points.",
+    "weights": {
+      "geo": 0.36,
+      "structuredData": 0.34,
+      "technicalSeo": 0.3
+    },
+    "recommendedSchemas": [
+      {
+        "type": "FinancialProduct",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "provider",
+          "feesAndCommissionsSpecification"
+        ],
+        "recommendedProperties": [
+          "description",
+          "url",
+          "category",
+          "interestRate"
+        ],
+        "rationale": "Publishes the fee-bearing product as its own entity so assistants do not merge it with the parent company or a different SKU."
+      },
+      {
+        "type": "Organization",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "logo",
+          "sameAs",
+          "contactPoint",
+          "description"
+        ],
+        "rationale": "Pins the legal entity buyers and assistants should name when they ask who operates the product."
+      },
+      {
+        "type": "SoftwareApplication",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name",
+          "applicationCategory",
+          "operatingSystem"
+        ],
+        "recommendedProperties": [
+          "offers",
+          "url",
+          "featureList",
+          "description"
+        ],
+        "rationale": "Describes the dashboard or API as software when buyers compare implementation effort and deployment model."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "recommended",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name",
+          "description"
+        ],
+        "rationale": "Holds short answers on coverage, settlement timing, and compliance that must match the visible fee schedule."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Allow search and citation crawlers on public product, pricing, coverage, and developer-doc pages. Keep customer portals and secret-bearing sandboxes disallowed, and monitor bulk training crawlers.",
+      "llmsTxtGuidance": "Publish /llms.txt sections for Products, Fees, Coverage, Compliance, and API docs. State the fee model, supported regions, and the canonical docs URL in plain sentences so assistants do not invent rates.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow-with-attribution",
+        "Bytespider": "monitor"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "fintech-fee-clarity",
+        "issueKey": "low_geo_citability",
+        "severity": "critical",
+        "headline": "State fees, regions, and settlement timing in citable paragraphs",
+        "businessImpact": "Vague pricing pages push assistants toward competitors that publish an explicit fee formula, currency, and coverage limit.",
+        "fixSteps": [
+          "Open each product page with a paragraph naming the buyer, the fee model, the billing currency, and the regions served.",
+          "Put rate cards in HTML tables with columns for fee type, amount, currency, and when the fee applies.",
+          "Separate promotional rates from standard rates and show the date the schedule took effect."
+        ],
+        "snippetHint": "Write one sentence a treasurer can quote, such as the per-transaction fee, the monthly minimum, and the settlement window in business days."
+      },
+      {
+        "id": "fintech-product-schema",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Describe the financial product entity and the operating company",
+        "businessImpact": "Without FinancialProduct and Organization markup, assistants conflate the legal entity, the licensed product, and the marketing brand.",
+        "fixSteps": [
+          "Add FinancialProduct JSON-LD with name, provider, and feesAndCommissionsSpecification that matches the visible fee schedule.",
+          "Add Organization JSON-LD with url, logo, and sameAs links only to profiles the company actually controls.",
+          "Add SoftwareApplication markup when the offer includes a dashboard or API, and do not invent an interest rate the page does not publish."
+        ],
+        "snippetHint": "Keep provider.name identical to the legal entity in the footer. Omit interestRate when the product has no published rate."
+      },
+      {
+        "id": "fintech-llms-api",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Index API and webhook docs from /llms.txt",
+        "businessImpact": "Integration buyers ask assistants for the canonical docs. If those URLs are absent, answers point at stale third-party copies.",
+        "fixSteps": [
+          "List the authentication overview, payments API, webhooks, and sandbox start URLs in /llms.txt with one-line summaries.",
+          "Link the status page and the changelog so freshness questions resolve to pages you control.",
+          "Keep secret-bearing dashboard routes disallowed while public reference pages stay allowed for citation bots."
+        ],
+        "snippetHint": "Use H2 headings for API, Webhooks, and Compliance, each with markdown links and a factual summary under 25 words."
+      },
+      {
+        "id": "fintech-locale-canonical",
+        "issueKey": "missing_canonical",
+        "severity": "warning",
+        "headline": "Keep one canonical URL per region and language",
+        "businessImpact": "Duplicate locale URLs with conflicting fee tables cause assistants to cite the wrong country price or an outdated region.",
+        "fixSteps": [
+          "Emit a self-referencing canonical on each localized public URL and alternate language links only for regions you actually serve.",
+          "Do not let currency switcher parameters create indexable duplicates of the same product page."
+        ],
+        "snippetHint": "Canonicalize pricing query variants back to the locale path that owns that fee schedule."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 90,
+      "targetGeoScore": 88,
+      "idealWordCountRange": [
+        700,
+        3400
+      ],
+      "minDirectAnswerParagraphs": 5
+    },
+    "updatedAt": "2026-12-12"
+  },
+  "b2b-saas.json": {
+    "schemaVersion": 1,
+    "slug": "b2b-saas",
+    "name": "B2B SaaS & Software",
+    "category": "Software & Cloud",
+    "description": "Scoring profile tuned for B2B SaaS landing pages, pricing hubs, comparison pages, and product feature catalogs competing for ChatGPT, Perplexity, and Claude buyer-intent citations.",
+    "weights": {
+      "geo": 0.4,
+      "structuredData": 0.3,
+      "technicalSeo": 0.3
+    },
+    "recommendedSchemas": [
+      {
+        "type": "SoftwareApplication",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "applicationCategory",
+          "operatingSystem"
+        ],
+        "recommendedProperties": [
+          "offers",
+          "description",
+          "url",
+          "featureList",
+          "aggregateRating"
+        ],
+        "rationale": "Signals pricing tier structure, deployment surface, and product category directly to AI answer engines and search rich results."
+      },
+      {
+        "type": "Organization",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "logo",
+          "sameAs",
+          "contactPoint",
+          "description"
+        ],
+        "rationale": "Establishes authoritative brand entity disambiguation across LLM knowledge graphs and brand queries."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "recommended",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name",
+          "description"
+        ],
+        "rationale": "Exposes concise buyer-objection answers (security, pricing, integrations, SOC2) ready for zero-click AI citation."
+      },
+      {
+        "type": "WebSite",
+        "priority": "bonus",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "potentialAction",
+          "description"
+        ],
+        "rationale": "Anchors canonical domain identity and site-wide search entrypoints."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Allow live search and citation bots (OAI-SearchBot, PerplexityBot, ClaudeBot, GPTBot) across marketing, docs, and pricing pages while keeping authenticated app routes disallowed.",
+      "llmsTxtGuidance": "Publish /llms.txt listing product overview, pricing summary, integration list, security compliance URL, and documentation index with concise markdown descriptions.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow-with-attribution",
+        "Bytespider": "optional"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "saas-llms-manifest",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Publish a structured /llms.txt buyer-discovery manifest",
+        "businessImpact": "Without /llms.txt, AI assistants must guess pricing, positioning, and core product URLs from noisy navigation chrome, reducing citation share on vendor shortlists.",
+        "fixSteps": [
+          "Create a UTF-8 markdown file at your site root /llms.txt starting with an H1 brand title and a one-sentence value proposition blockquote.",
+          "Add H2 sections for Core Product, Pricing, Integrations, Security, and Documentation with concise [Title](URL): summary bullet links.",
+          "Add /llms-full.txt summarizing key feature specs and pricing tiers in clean plain markdown."
+        ],
+        "snippetHint": "Use the auto-generated llms.txt block in the HTML report and link your pricing, docs, and security pages."
+      },
+      {
+        "id": "saas-software-schema",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Add SoftwareApplication + Organization JSON-LD on core landing pages",
+        "businessImpact": "Missing product entity markup causes LLMs and search engines to misclassify pricing models, deployment platforms, and competitor comparisons.",
+        "fixSteps": [
+          "Embed a valid application/ld+json graph containing SoftwareApplication and Organization nodes.",
+          "Include accurate applicationCategory, operatingSystem, offers (priceCurrency, price), and sameAs profiles.",
+          "Validate the serialized JSON-LD payload in CI so malformed commas or trailing comments never ship to production."
+        ],
+        "snippetHint": "Copy the tailored SoftwareApplication JSON-LD starter from the report and fill in your live pricing tier."
+      },
+      {
+        "id": "saas-ai-crawler-unblock",
+        "issueKey": "blocked_ai_crawlers",
+        "severity": "critical",
+        "headline": "Unblock search-citation AI crawlers in /robots.txt",
+        "businessImpact": "Blocking OAI-SearchBot, PerplexityBot, or ClaudeBot removes your public SaaS pages from live AI buyer-research citations while competitors stay visible.",
+        "fixSteps": [
+          "Review Disallow rules in /robots.txt for OAI-SearchBot, PerplexityBot, ClaudeBot, and GPTBot.",
+          "Explicitly allow public marketing, pricing, changelog, and documentation paths while disallowing /app/, /admin/, and private user workspaces.",
+          "Re-run the audit to confirm zero unintentional blocks on citation crawlers."
+        ],
+        "snippetHint": "Add dedicated User-agent blocks with Allow: / and Disallow: /app/ for OAI-SearchBot, PerplexityBot, and ClaudeBot."
+      },
+      {
+        "id": "saas-direct-answers",
+        "issueKey": "low_geo_citability",
+        "severity": "warning",
+        "headline": "Increase citable direct-answer paragraphs and semantic heading clarity",
+        "businessImpact": "Vague hero slogans without factual summary paragraphs prevent generative engines from extracting verifiable claims about what your SaaS does.",
+        "fixSteps": [
+          "Use a single descriptive H1 and structure H2/H3 headings around concrete buyer questions (What it solves, Pricing, Integrations, Deployment).",
+          "Follow each H2 with a 40-to-80-word factual summary sentence stating target users, measurable outcomes, and supported stacks."
+        ],
+        "snippetHint": "Lead key feature sections with crisp subject-verb-outcome statements and comparison tables."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 85,
+      "targetGeoScore": 84,
+      "idealWordCountRange": [
+        350,
+        2800
+      ],
+      "minDirectAnswerParagraphs": 4
+    },
+    "updatedAt": "2026-12-07"
+  },
+  "content-blog.json": {
+    "schemaVersion": 1,
+    "slug": "content-blog",
+    "name": "Content & Editorial Blog",
+    "category": "Publishing & Media",
+    "description": "Scoring profile for B2B blogs, research newsletters, editorial publications, and thought-leadership hubs maximizing organic search rankings and verifiable AI attribution.",
+    "weights": {
+      "geo": 0.35,
+      "structuredData": 0.3,
+      "technicalSeo": 0.35
+    },
+    "recommendedSchemas": [
+      {
+        "type": "Article",
+        "priority": "required",
+        "requiredProperties": [
+          "headline",
+          "author",
+          "datePublished"
+        ],
+        "recommendedProperties": [
+          "dateModified",
+          "image",
+          "publisher",
+          "description",
+          "mainEntityOfPage"
+        ],
+        "rationale": "Establishes author provenance, publication freshness, and editorial attribution for search and AI citations."
+      },
+      {
+        "type": "BlogPosting",
+        "priority": "recommended",
+        "requiredProperties": [
+          "headline",
+          "author",
+          "datePublished"
+        ],
+        "recommendedProperties": [
+          "dateModified",
+          "wordCount",
+          "keywords",
+          "image"
+        ],
+        "rationale": "Specializes editorial blog posts with topical keywords and structured metadata."
+      },
+      {
+        "type": "Person",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name"
+        ],
+        "recommendedProperties": [
+          "url",
+          "sameAs",
+          "jobTitle",
+          "worksFor"
+        ],
+        "rationale": "Reinforces E-E-A-T author authority and links writers to recognized external profiles."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "bonus",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name"
+        ],
+        "rationale": "Captures structured summary Q&A blocks at the end of long-form guides."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Allow attribution-focused AI search crawlers (OAI-SearchBot, PerplexityBot, ClaudeBot) to drive referral traffic while deciding training-crawler access per editorial licensing policy.",
+      "llmsTxtGuidance": "Expose pillar articles, topic hubs, author bios, and canonical research reports in /llms.txt so AI search cites original reporting accurately.",
+      "bots": {
+        "GPTBot": "optional",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow-with-attribution",
+        "PerplexityBot": "allow",
+        "Google-Extended": "optional",
+        "Bytespider": "monitor"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "blog-article-attribution",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Add Article/BlogPosting JSON-LD with verified author and dates",
+        "businessImpact": "Articles lacking author, publisher, and dateModified signals lose credibility in both Google Discover and AI citation ranking.",
+        "fixSteps": [
+          "Include Article or BlogPosting JSON-LD with headline, author (Person with url/sameAs), datePublished, dateModified, and publisher.",
+          "Ensure the main featured image is at least 1200px wide and declared in both JSON-LD and og:image."
+        ],
+        "snippetHint": "Populate dateModified whenever substantive statistics or recommendations are updated."
+      },
+      {
+        "id": "blog-social-meta",
+        "issueKey": "incomplete_social_meta",
+        "severity": "warning",
+        "headline": "Complete OpenGraph and Twitter Card tags for shareable previews",
+        "businessImpact": "Missing og:image or twitter:card tags degrade click-through rates across Slack, X, LinkedIn, and newsletter syndication.",
+        "fixSteps": [
+          "Declare og:title, og:description, og:image, og:type=article, and canonical og:url in the document head.",
+          "Add twitter:card=summary_large_image along with twitter:title, twitter:description, and twitter:image."
+        ],
+        "snippetHint": "Generate deterministic 1200x630 OpenGraph preview cards per article."
+      },
+      {
+        "id": "blog-direct-summary",
+        "issueKey": "low_geo_citability",
+        "severity": "warning",
+        "headline": "Add a concise TL;DR and factual subhead takeaways",
+        "businessImpact": "Long narrative intros bury key data points and lower the chance that AI answer engines quote your research with attribution.",
+        "fixSteps": [
+          "Place a 2-to-3 sentence Key Takeaways summary near the top of every pillar post.",
+          "Include clear statistics, named entities, and descriptive H2/H3 section headings."
+        ],
+        "snippetHint": "Start major sections with a standalone declarative takeaway sentence before elaborating."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 85,
+      "targetGeoScore": 82,
+      "idealWordCountRange": [
+        600,
+        3500
+      ],
+      "minDirectAnswerParagraphs": 5
+    },
+    "updatedAt": "2026-12-07"
+  },
+  "cybersecurity-vendor.json": {
+    "schemaVersion": 1,
+    "slug": "cybersecurity-vendor",
+    "name": "Enterprise Cybersecurity Vendor",
+    "category": "Security & Compliance",
+    "description": "Scoring profile for enterprise security vendors whose trust centers, product pages, and threat research must stay citable without letting edge rules silently block AI search crawlers.",
+    "weights": {
+      "geo": 0.38,
+      "structuredData": 0.28,
+      "technicalSeo": 0.34
+    },
+    "recommendedSchemas": [
+      {
+        "type": "SoftwareApplication",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "applicationCategory",
+          "operatingSystem"
+        ],
+        "recommendedProperties": [
+          "description",
+          "url",
+          "featureList",
+          "offers"
+        ],
+        "rationale": "States the product category and deployment surface so buyer assistants do not describe the suite as a generic services firm."
+      },
+      {
+        "type": "Organization",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "logo",
+          "sameAs",
+          "description",
+          "contactPoint"
+        ],
+        "rationale": "Anchors the vendor entity used in research citations and in trust-center references."
+      },
+      {
+        "type": "TechArticle",
+        "priority": "recommended",
+        "requiredProperties": [
+          "headline",
+          "author",
+          "dateModified"
+        ],
+        "recommendedProperties": [
+          "datePublished",
+          "description",
+          "proficiencyLevel"
+        ],
+        "rationale": "Shows who wrote a threat report and when it last changed so assistants do not cite stale indicators as current guidance."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "recommended",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name",
+          "description"
+        ],
+        "rationale": "Captures deployment, data-handling, and support answers that security buyers paste into chat tools."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Allow GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot on public product, docs, trust, and research pages. Tune edge bot rules so those crawlers are not dropped as generic automation, and monitor bulk scrapers separately.",
+      "llmsTxtGuidance": "Publish /llms.txt with sections for Platform, Trust center, Research, Integrations, and Docs. Link the current certification summary and the research index, and put the review date in the summary line.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow-with-attribution",
+        "Bytespider": "monitor"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "cyber-waf-crawlers",
+        "issueKey": "blocked_ai_crawlers",
+        "severity": "critical",
+        "headline": "Stop edge bot rules from blocking citation crawlers",
+        "businessImpact": "A default bot challenge that blocks OAI-SearchBot or PerplexityBot removes public product and research pages from AI buyer shortlists.",
+        "fixSteps": [
+          "Review robots.txt and the edge bot policy for GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot on public hosts.",
+          "Allow those user agents on marketing, docs, trust, and research paths while still challenging anonymous traffic on login and admin routes.",
+          "Re-fetch robots.txt and a sample product URL after each policy change and confirm the citation bots receive HTTP 200."
+        ],
+        "snippetHint": "Allow the four citation bots on public paths, and keep disallow rules limited to application, admin, and authenticated portals."
+      },
+      {
+        "id": "cyber-research-freshness",
+        "issueKey": "incomplete_schema_properties",
+        "severity": "warning",
+        "headline": "Stamp threat research with an author and dateModified",
+        "businessImpact": "Undated research pages get cited as current guidance after indicators, affected products, or recommendations have changed.",
+        "fixSteps": [
+          "Add TechArticle JSON-LD on each public report with headline, author, datePublished, and dateModified.",
+          "Show the same dates in the visible byline so the HTML and the structured data agree.",
+          "Update dateModified when indicators, affected products, or the recommended action change."
+        ],
+        "snippetHint": "Use an ISO date for dateModified and name the author or research team you want assistants to attribute."
+      },
+      {
+        "id": "cyber-trust-llms",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Expose the trust center and platform summary in /llms.txt",
+        "businessImpact": "Security buyers ask assistants about audit scope, deployment model, and integrations. A missing manifest yields generic or competitor answers.",
+        "fixSteps": [
+          "Publish /llms.txt linking the platform overview, trust center, integration catalog, and the research index.",
+          "Summarize deployment options and the primary buyer in the opening blockquote without pasting confidential control text.",
+          "Keep gated data rooms disallowed and public certification summaries allowed for citation bots."
+        ],
+        "snippetHint": "Name the public trust URL and the docs root in markdown links so assistants cite your pages instead of reseller copies."
+      },
+      {
+        "id": "cyber-faq-citability",
+        "issueKey": "low_geo_citability",
+        "severity": "warning",
+        "headline": "Answer deployment and compliance questions in plain paragraphs",
+        "businessImpact": "Logo walls and uncaptioned diagrams give assistants no sentence they can quote about architecture or responsibility boundaries.",
+        "fixSteps": [
+          "Use one H1 and H2 headings such as Deployment, Data handling, Integrations, and Support, each followed by a factual paragraph.",
+          "State where customer data is processed, which identity providers are supported, and how customers request the current certification letter."
+        ],
+        "snippetHint": "Lead each H2 with a 40 to 80 word answer that names the product, the deployment model, and the customer versus vendor boundary."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 87,
+      "targetGeoScore": 86,
+      "idealWordCountRange": [
+        800,
+        4200
+      ],
+      "minDirectAnswerParagraphs": 4
+    },
+    "updatedAt": "2026-12-12"
+  },
+  "developer-docs.json": {
+    "schemaVersion": 1,
+    "slug": "developer-docs",
+    "name": "Developer Documentation",
+    "category": "Developer Tools",
+    "description": "Scoring profile designed for SDK docs, engineering guides, CLI references, and technical knowledge bases consumed heavily by coding agents, IDE copilots, and AI search.",
+    "weights": {
+      "geo": 0.45,
+      "structuredData": 0.25,
+      "technicalSeo": 0.3
+    },
+    "recommendedSchemas": [
+      {
+        "type": "TechArticle",
+        "priority": "required",
+        "requiredProperties": [
+          "headline",
+          "description"
+        ],
+        "recommendedProperties": [
+          "author",
+          "dateModified",
+          "proficiencyLevel",
+          "dependencies",
+          "url"
+        ],
+        "rationale": "Marks technical tutorials and reference articles with version currency and proficiency metadata."
+      },
+      {
+        "type": "SoftwareSourceCode",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name",
+          "codeRepository"
+        ],
+        "recommendedProperties": [
+          "programmingLanguage",
+          "runtimePlatform",
+          "license",
+          "version"
+        ],
+        "rationale": "Connects documentation directly to the canonical Git repository, language ecosystem, and release version."
+      },
+      {
+        "type": "BreadcrumbList",
+        "priority": "recommended",
+        "requiredProperties": [
+          "itemListElement"
+        ],
+        "recommendedProperties": [
+          "name"
+        ],
+        "rationale": "Preserves nested doc hierarchy (Guides -> SDK -> Methods) for accurate snippet context."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "bonus",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name"
+        ],
+        "rationale": "Surfaces troubleshooting and migration Q&A cleanly in AI developer answers."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Developer documentation gains maximum adoption when fully readable by AI coding assistants and search bots. Keep public docs open and pair them with /llms.txt and /llms-full.txt.",
+      "llmsTxtGuidance": "Provide both /llms.txt (curated quickstart, CLI, API, and migration index) and /llms-full.txt (clean concatenated markdown reference for IDE and agent context windows).",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow",
+        "Bytespider": "optional"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "docs-llms-full-pair",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Ship both /llms.txt and /llms-full.txt from your docs build pipeline",
+        "businessImpact": "Coding agents and LLM search tools strongly prefer sites offering clean markdown manifests over heavy SPA navigation shells, directly increasing SDK adoption.",
+        "fixSteps": [
+          "Generate /llms.txt automatically at build time grouping Quickstart, Core Concepts, API Reference, and Changelog links.",
+          "Emit /llms-full.txt containing plain markdown text of core documentation pages without sidebar chrome.",
+          "Verify both endpoints return HTTP 200 with text/plain or text/markdown content types."
+        ],
+        "snippetHint": "Keep /llms.txt concise under 10 KB and point coding assistants to raw markdown or /llms-full.txt for deep context."
+      },
+      {
+        "id": "docs-heading-hierarchy",
+        "issueKey": "weak_heading_hierarchy",
+        "severity": "warning",
+        "headline": "Enforce strict H1 -> H2 -> H3 semantic outline on every docs page",
+        "businessImpact": "Skipped heading levels and duplicate H1 tags cause chunking pipelines in RAG and AI search systems to split code examples away from their method explanations.",
+        "fixSteps": [
+          "Ensure exactly one H1 matches the guide title and never use H1 for sidebar headers.",
+          "Use H2 for top-level tasks and H3 for options, parameters, and return formats without skipping heading levels."
+        ],
+        "snippetHint": "Add a markdown lint rule preventing multiple H1s and skipped heading increments."
+      },
+      {
+        "id": "docs-tech-article-schema",
+        "issueKey": "missing_recommended_schema",
+        "severity": "warning",
+        "headline": "Add TechArticle JSON-LD with dateModified and canonical URL",
+        "businessImpact": "Explicit freshness timestamps help AI engines distinguish current v3/v4 guides from outdated legacy tutorials.",
+        "fixSteps": [
+          "Inject TechArticle JSON-LD in the documentation layout template using git commit timestamps for dateModified.",
+          "Include BreadcrumbList markup matching your sidebar hierarchy."
+        ],
+        "snippetHint": "Populate headline, description, dateModified, and proficiencyLevel dynamically from frontmatter."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 88,
+      "targetGeoScore": 90,
+      "idealWordCountRange": [
+        400,
+        4500
+      ],
+      "minDirectAnswerParagraphs": 5
+    },
+    "updatedAt": "2026-12-07"
+  },
+  "ecommerce-store.json": {
+    "schemaVersion": 1,
+    "slug": "ecommerce-store",
+    "name": "E-commerce Store",
+    "category": "Retail & DTC",
+    "description": "Scoring profile for online storefronts, product detail pages (PDPs), and collection catalogs optimizing for AI shopping recommendations and rich product snippets.",
+    "weights": {
+      "geo": 0.3,
+      "structuredData": 0.4,
+      "technicalSeo": 0.3
+    },
+    "recommendedSchemas": [
+      {
+        "type": "Product",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "image",
+          "offers"
+        ],
+        "recommendedProperties": [
+          "sku",
+          "brand",
+          "description",
+          "aggregateRating",
+          "review"
+        ],
+        "rationale": "Core structured entity required for AI shopping agents and Google Merchant rich results to read price, stock status, and ratings."
+      },
+      {
+        "type": "Offer",
+        "priority": "required",
+        "requiredProperties": [
+          "price",
+          "priceCurrency",
+          "availability"
+        ],
+        "recommendedProperties": [
+          "url",
+          "priceValidUntil",
+          "shippingDetails",
+          "hasMerchantReturnPolicy"
+        ],
+        "rationale": "Supplies real-time price currency, stock availability, and return guarantees that drive buyer conversion."
+      },
+      {
+        "type": "BreadcrumbList",
+        "priority": "recommended",
+        "requiredProperties": [
+          "itemListElement"
+        ],
+        "recommendedProperties": [
+          "name"
+        ],
+        "rationale": "Clarifies category taxonomy for both search crawlers and generative shopping assistants."
+      },
+      {
+        "type": "Organization",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "logo",
+          "sameAs",
+          "contactPoint"
+        ],
+        "rationale": "Verifies merchant legitimacy and customer support channels."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Permit AI shopping and search crawlers on catalog, collection, and PDP routes while disallowing checkout, cart, account, and faceted-filter query traps.",
+      "llmsTxtGuidance": "Expose top-level collection links, flagship product guides, sizing charts, shipping/return policy URLs, and wholesale info in /llms.txt.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow",
+        "Bytespider": "optional"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "ecom-product-schema",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Deploy complete Product + Offer JSON-LD with live price and availability",
+        "businessImpact": "AI shopping engines skip stores whose pricing, currency, and in-stock status cannot be verified deterministically via structured data.",
+        "fixSteps": [
+          "Inject Product JSON-LD containing name, sku, brand, image, and nested Offer (price, priceCurrency, availability).",
+          "Add aggregateRating and merchant return policy fields whenever verified review counts exist.",
+          "Ensure JSON-LD price always matches visible PDP HTML to prevent trust downgrades."
+        ],
+        "snippetHint": "Use schema.org/InStock or schema.org/OutOfStock URIs inside offers.availability."
+      },
+      {
+        "id": "ecom-image-alt",
+        "issueKey": "low_image_alt_coverage",
+        "severity": "warning",
+        "headline": "Write descriptive product alt attributes across gallery images",
+        "businessImpact": "Missing alt text reduces visual search traffic, harms accessibility compliance, and removes material/color cues used by multimodal AI crawlers.",
+        "fixSteps": [
+          "Include product name, variant color, material, and viewing angle in every primary PDP image alt attribute.",
+          "Keep purely decorative UI icons marked with empty alt attributes and aria-hidden where appropriate."
+        ],
+        "snippetHint": "Format primary product alt copy as: Brand + Product Name + Color/Material + Angle."
+      },
+      {
+        "id": "ecom-llms-catalog",
+        "issueKey": "missing_llms_txt",
+        "severity": "warning",
+        "headline": "Publish /llms.txt summarizing flagship categories and store policies",
+        "businessImpact": "Gives AI shopping assistants a curated index of best-sellers, sizing guides, and shipping guarantees without crawling thousands of filtered URLs.",
+        "fixSteps": [
+          "List top category hubs, flagship SKUs, sizing/care guides, and shipping/returns policy URLs at /llms.txt.",
+          "Keep links canonical without tracking parameters or session query strings."
+        ],
+        "snippetHint": "Organize /llms.txt into Collections, Best Sellers, Buyer Guides, and Store Policies."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 84,
+      "targetGeoScore": 78,
+      "idealWordCountRange": [
+        200,
+        1800
+      ],
+      "minDirectAnswerParagraphs": 3
+    },
+    "updatedAt": "2026-12-07"
+  },
+  "local-medical-clinic.json": {
+    "schemaVersion": 1,
+    "slug": "local-medical-clinic",
+    "name": "Medical & Dental Clinic",
+    "category": "Healthcare & Local Services",
+    "description": "Scoring profile for medical and dental clinic sites that need accurate location, practitioner, and service facts so AI assistants refer patients to the right office and do not invent credentials.",
+    "weights": {
+      "geo": 0.33,
+      "structuredData": 0.4,
+      "technicalSeo": 0.27
+    },
+    "recommendedSchemas": [
+      {
+        "type": "MedicalClinic",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "address",
+          "telephone"
+        ],
+        "recommendedProperties": [
+          "medicalSpecialty",
+          "openingHours",
+          "url",
+          "geo"
+        ],
+        "rationale": "Records the public clinic name, location, phone, and specialty that local assistants must repeat exactly."
+      },
+      {
+        "type": "Physician",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "medicalSpecialty"
+        ],
+        "recommendedProperties": [
+          "affiliation",
+          "address",
+          "url",
+          "honorificSuffix"
+        ],
+        "rationale": "Ties each practitioner to a specialty and to the clinic so biographies are not collapsed into an anonymous team grid."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "recommended",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name",
+          "description"
+        ],
+        "rationale": "Holds hours, insurance, and new-patient answers that must stay consistent with the contact page."
+      },
+      {
+        "type": "LocalBusiness",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name",
+          "address",
+          "telephone"
+        ],
+        "recommendedProperties": [
+          "openingHours",
+          "geo",
+          "url",
+          "image"
+        ],
+        "rationale": "Gives multi-location brands a parent business entity while each office keeps its own clinic markup."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Allow citation crawlers on public location, provider, and patient-education pages so nearby patients can discover the clinic. Keep portals and billing endpoints disallowed, and treat bulk training crawlers as optional.",
+      "llmsTxtGuidance": "Publish /llms.txt listing each location with address, phone, specialty, and booking URL, plus links to insurance, new-patient, and provider biography pages. Summaries must match the visible name, address, and phone and must not add services the clinic does not offer.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow-with-attribution",
+        "Bytespider": "optional"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "clinic-nap-schema",
+        "issueKey": "incomplete_schema_properties",
+        "severity": "critical",
+        "headline": "Match clinic name, address, phone, and hours in JSON-LD",
+        "businessImpact": "Conflicting name, address, phone, or hours causes map results and AI referrals to send patients to the wrong door or a closed office.",
+        "fixSteps": [
+          "Mark each location with MedicalClinic JSON-LD whose name, street address, telephone, and opening hours match the visible page.",
+          "Add geo coordinates for the public entrance and a url that canonicalizes to that location page.",
+          "Remove retired locations from structured data on the same day the old URL is redirected."
+        ],
+        "snippetHint": "Use a postal address with street, city, region, and postal code, plus the telephone in the same format shown in the header."
+      },
+      {
+        "id": "clinic-physician-entity",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Publish practitioner credentials as Physician entities",
+        "businessImpact": "Assistants invent specialties and titles when biography pages lack a practitioner entity tied to the clinic.",
+        "fixSteps": [
+          "Add Physician JSON-LD on each biography with name, medicalSpecialty, and affiliation pointing at the clinic.",
+          "Keep honorifics and certifications identical in the visible biography and the structured data.",
+          "Link the biography URL as the canonical person page rather than only a shared team grid."
+        ],
+        "snippetHint": "Set affiliation to the clinic name and url, and list only medicalSpecialty values the clinician actually practices."
+      },
+      {
+        "id": "clinic-service-answers",
+        "issueKey": "low_geo_citability",
+        "severity": "warning",
+        "headline": "Write plain-language service answers with a clear care boundary",
+        "businessImpact": "Slogans without service facts lead assistants to overstate treatments or omit the conditions a clinic does not see.",
+        "fixSteps": [
+          "Follow each service H2 with a short paragraph naming who the visit is for, which location offers it, and how to book.",
+          "Add an FAQ for hours, insurance, new patients, and what to bring, using the same facts as the contact page.",
+          "State on education pages that they are general information and that care decisions happen with the clinician."
+        ],
+        "snippetHint": "Use one H1 per location page, then H2 headings for Services, Providers, Hours, and Insurance, each with a direct factual answer."
+      },
+      {
+        "id": "clinic-mobile-canonical",
+        "issueKey": "missing_viewport",
+        "severity": "warning",
+        "headline": "Fix mobile viewport, canonicals, and image text alternatives",
+        "businessImpact": "Location pages fail local discovery when the viewport is missing, office photos have no text alternative, or duplicate URLs compete.",
+        "fixSteps": [
+          "Set a device-width viewport, a self-referencing canonical, and a unique title and meta description on every location URL.",
+          "Write text alternatives for provider portraits and office photos that name the person or the clinic and city."
+        ],
+        "snippetHint": "Describe the image content, such as the clinic exterior on a named street, instead of leaving the alternative empty or repeating the file name."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 88,
+      "targetGeoScore": 84,
+      "idealWordCountRange": [
+        350,
+        1600
+      ],
+      "minDirectAnswerParagraphs": 4
+    },
+    "updatedAt": "2026-12-12"
+  },
+  "nextjs-saas-landing.json": {
+    "schemaVersion": 1,
+    "slug": "nextjs-saas-landing",
+    "name": "Next.js SaaS Marketing Site",
+    "category": "Software & Cloud",
+    "description": "Scoring profile for Next.js SaaS marketing sites, pricing pages, and comparison routes where server-rendered copy must be citable by ChatGPT, Perplexity, and Claude without relying on client-only text.",
+    "weights": {
+      "geo": 0.45,
+      "structuredData": 0.27,
+      "technicalSeo": 0.28
+    },
+    "recommendedSchemas": [
+      {
+        "type": "SoftwareApplication",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "applicationCategory",
+          "operatingSystem"
+        ],
+        "recommendedProperties": [
+          "offers",
+          "description",
+          "url",
+          "featureList"
+        ],
+        "rationale": "Tells answer engines the product category, runtime, and starting offer so comparison answers name the right plan."
+      },
+      {
+        "type": "Organization",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "logo",
+          "sameAs",
+          "description",
+          "contactPoint"
+        ],
+        "rationale": "Disambiguates the company from similarly named tools by pinning the canonical domain and public profiles."
+      },
+      {
+        "type": "FAQPage",
+        "priority": "recommended",
+        "requiredProperties": [
+          "mainEntity"
+        ],
+        "recommendedProperties": [
+          "name",
+          "description"
+        ],
+        "rationale": "Exposes short answers on security, pricing, and implementation that match questions buyers paste into chat."
+      },
+      {
+        "type": "WebSite",
+        "priority": "bonus",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "description",
+          "potentialAction"
+        ],
+        "rationale": "Anchors the marketing domain and the on-site search target for branded navigational queries."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Allow citation crawlers on marketing, pricing, comparison, changelog, and docs routes. Disallow authenticated app, preview, and draft routes so assistants recommend the public product.",
+      "llmsTxtGuidance": "Publish /llms.txt with H2 sections for Product, Pricing, Comparisons, Integrations, Security, and Docs. Each link needs a one-sentence summary a buyer can quote, including plan names and the deployment model.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow-with-attribution",
+        "Bytespider": "monitor"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "nextjs-ssr-citability",
+        "issueKey": "low_geo_citability",
+        "severity": "critical",
+        "headline": "Put pricing and comparison facts in server-rendered HTML",
+        "businessImpact": "Client-only pricing tables are invisible to static HTML audits and to many AI crawlers, so assistants invent plan names or skip the product.",
+        "fixSteps": [
+          "Render the H1, pricing tier names, and a factual product summary in the initial HTML from the server or static export.",
+          "Keep comparison tables in static markup with plain text cells for limits, seats, and support response targets.",
+          "Do not hide the only description of the product inside a delayed client fetch or an image of a table."
+        ],
+        "snippetHint": "View source on the homepage and pricing route and confirm tier names, prices, and the product definition are present before the client bundle runs."
+      },
+      {
+        "id": "nextjs-software-schema",
+        "issueKey": "missing_recommended_schema",
+        "severity": "critical",
+        "headline": "Mark the product with SoftwareApplication and Organization JSON-LD",
+        "businessImpact": "Missing product markup leaves assistants guessing the category, operating system, and whether a published starting price exists.",
+        "fixSteps": [
+          "Add a JSON-LD graph with SoftwareApplication and Organization on the homepage and the pricing page.",
+          "Set applicationCategory, operatingSystem, and offers with price and priceCurrency for the primary public plan.",
+          "Add sameAs profiles for the company site, docs, and public status page so the brand entity stays unambiguous."
+        ],
+        "snippetHint": "Include name, applicationCategory, operatingSystem, and an Offer for the published starting price in application/ld+json."
+      },
+      {
+        "id": "nextjs-og-routes",
+        "issueKey": "incomplete_social_meta",
+        "severity": "warning",
+        "headline": "Ship complete social preview cards on every landing route",
+        "businessImpact": "Dynamic routes that omit a social title, description, or image produce blank previews when buyers share pricing or comparison URLs.",
+        "fixSteps": [
+          "Set a title, meta description, canonical, and Open Graph title, description, and image on each public marketing route.",
+          "Generate those tags in the server render so they exist in the HTML response, not only after client hydration."
+        ],
+        "snippetHint": "Use a 1200 by 630 image URL that returns HTTP 200 and a meta description between 70 and 160 characters."
+      },
+      {
+        "id": "nextjs-llms-pricing",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Publish /llms.txt with pricing and comparison entry points",
+        "businessImpact": "Assistants shortlist vendors from manifests and docs indexes. A missing manifest drops the product out of buyer-intent answers.",
+        "fixSteps": [
+          "Add /llms.txt and, when the docs are long, /llms-full.txt generated at build time from the same source as the site.",
+          "Link pricing, security, integrations, and the top comparison pages with factual one-line summaries.",
+          "Disallow application and draft preview paths in robots.txt while allowing the marketing and docs hosts for citation bots."
+        ],
+        "snippetHint": "Include an H1, a blockquote value proposition, and markdown links whose anchor text matches the destination H1."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 88,
+      "targetGeoScore": 90,
+      "idealWordCountRange": [
+        500,
+        2200
+      ],
+      "minDirectAnswerParagraphs": 5
+    },
+    "updatedAt": "2026-12-12"
+  },
+  "shopify-dtc.json": {
+    "schemaVersion": 1,
+    "slug": "shopify-dtc",
+    "name": "Shopify DTC Storefront",
+    "category": "E-commerce & DTC",
+    "description": "Scoring profile for Shopify and Shopify Plus direct-to-consumer catalogs, product detail pages, and collection hubs so AI shopping assistants can cite the live variant price, availability, and merchant policies.",
+    "weights": {
+      "geo": 0.28,
+      "structuredData": 0.42,
+      "technicalSeo": 0.3
+    },
+    "recommendedSchemas": [
+      {
+        "type": "Product",
+        "priority": "required",
+        "requiredProperties": [
+          "name",
+          "image",
+          "offers"
+        ],
+        "recommendedProperties": [
+          "sku",
+          "brand",
+          "description",
+          "color",
+          "size",
+          "material"
+        ],
+        "rationale": "Gives shopping agents a specific SKU, image, and offer pointer instead of a generic collection title."
+      },
+      {
+        "type": "Offer",
+        "priority": "required",
+        "requiredProperties": [
+          "price",
+          "priceCurrency",
+          "availability"
+        ],
+        "recommendedProperties": [
+          "sku",
+          "url",
+          "priceValidUntil",
+          "itemCondition"
+        ],
+        "rationale": "Carries the price, currency, and stock state that must match the variant a shopper can actually buy."
+      },
+      {
+        "type": "BreadcrumbList",
+        "priority": "recommended",
+        "requiredProperties": [
+          "itemListElement"
+        ],
+        "recommendedProperties": [
+          "name",
+          "item"
+        ],
+        "rationale": "Names the collection path so assistants can describe the category without guessing from filter query strings."
+      },
+      {
+        "type": "Organization",
+        "priority": "recommended",
+        "requiredProperties": [
+          "name",
+          "url"
+        ],
+        "recommendedProperties": [
+          "logo",
+          "sameAs",
+          "contactPoint",
+          "description"
+        ],
+        "rationale": "Identifies the merchant behind the storefront and the policies shoppers ask assistants to confirm."
+      }
+    ],
+    "aiCrawlerPolicy": {
+      "summary": "Allow AI shopping and citation crawlers on product, collection, and policy pages. Keep checkout, accounts, cart, and faceted filter URLs out of crawl scope so assistants cite canonical products.",
+      "llmsTxtGuidance": "Publish /llms.txt with an H1 brand line, a blockquote describing who the store serves, and H2 sections for Collections, Flagship products, and Shipping and returns. Each bullet should be a markdown link plus one sentence on price band, material, or policy.",
+      "bots": {
+        "GPTBot": "allow",
+        "OAI-SearchBot": "allow",
+        "ClaudeBot": "allow",
+        "PerplexityBot": "allow",
+        "Google-Extended": "allow",
+        "Bytespider": "optional"
+      }
+    },
+    "remediationPlaybooks": [
+      {
+        "id": "shopify-offer-parity",
+        "issueKey": "incomplete_schema_properties",
+        "severity": "critical",
+        "headline": "Keep variant price and availability identical in HTML and Offer markup",
+        "businessImpact": "Shopping agents quote the JSON-LD Offer. If the visible variant price, currency, or stock status differs, assistants cite a price the shopper cannot buy.",
+        "fixSteps": [
+          "Render the selected variant SKU, price, priceCurrency, and availability in both the visible product page and the matching Offer node.",
+          "Expose a canonical URL for each purchasable SKU and regenerate structured data when a server-rendered variant changes.",
+          "Compare a sample of live product pages after theme updates so sale prices and sold-out states do not linger in markup."
+        ],
+        "snippetHint": "Offer price, priceCurrency, availability, and sku must match the variant the shopper sees. Do not leave a compare-at price in the price field."
+      },
+      {
+        "id": "shopify-collection-canonical",
+        "issueKey": "missing_canonical",
+        "severity": "critical",
+        "headline": "Canonicalize collection pagination and close filter crawl traps",
+        "businessImpact": "Sort, filter, and page query URLs split equity and feed AI crawlers duplicate category copies with conflicting product sets.",
+        "fixSteps": [
+          "Point paginated and filtered collection URLs at the clean collection canonical, and noindex faceted combinations that are not real landing pages.",
+          "Allow AI crawlers on collection handles while disallowing cart, checkout, account, and internal search parameters in robots.txt.",
+          "Give each indexable collection one H1 and a short intro that names the assortment, materials, and who it is for."
+        ],
+        "snippetHint": "Use a self-referencing canonical on the primary collection URL. Do not let sort and filter parameters become indexable duplicates."
+      },
+      {
+        "id": "shopify-llms-collections",
+        "issueKey": "missing_llms_txt",
+        "severity": "critical",
+        "headline": "Publish collection summaries in a root /llms.txt manifest",
+        "businessImpact": "Without a manifest, shopping assistants infer the catalog from navigation chrome and miss flagship collections, shipping terms, and sizing guidance.",
+        "fixSteps": [
+          "Add /llms.txt at the shop domain root as UTF-8 markdown, and confirm the URL does not return a theme HTML page.",
+          "List priority collections and hero products as markdown links with one factual sentence on price band, material, or use case.",
+          "Link shipping, returns, and size-guide URLs so assistants can answer policy questions from the same manifest."
+        ],
+        "snippetHint": "Start with an H1 store name, a blockquote positioning line, then H2 sections for Collections, Products, and Policies."
+      },
+      {
+        "id": "shopify-pdp-citability",
+        "issueKey": "low_geo_citability",
+        "severity": "warning",
+        "headline": "Add factual product summaries that assistants can quote",
+        "businessImpact": "Slogan-only product descriptions give shopping agents no verifiable claims about materials, fit, lead time, or who the item is for.",
+        "fixSteps": [
+          "Follow the product H1 with a 40 to 80 word paragraph stating material, fit, primary use, and the price band of the default variant.",
+          "Use H2 headings for Materials, Sizing, Shipping, and Care, each followed by a direct answer rather than only a list of claims."
+        ],
+        "snippetHint": "Write subject-verb facts such as fabric weight, the return window in days, and which variant the default price refers to."
+      }
+    ],
+    "benchmarks": {
+      "targetOverallScore": 86,
+      "targetGeoScore": 84,
+      "idealWordCountRange": [
+        400,
+        1800
+      ],
+      "minDirectAnswerParagraphs": 4
+    },
+    "updatedAt": "2026-12-12"
+  }
+}

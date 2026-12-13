@@ -1,0 +1,574 @@
+{
+  "profiles": [
+    {
+      "schemaVersion": 1,
+      "slug": "shopify-dtc",
+      "name": "Shopify DTC Storefront",
+      "category": "E-commerce & DTC",
+      "description": "Scoring profile for Shopify and Shopify Plus direct-to-consumer catalogs, product detail pages, and collection hubs so AI shopping assistants can cite the live variant price, availability, and merchant policies.",
+      "weights": {
+        "geo": 0.28,
+        "structuredData": 0.42,
+        "technicalSeo": 0.3
+      },
+      "recommendedSchemas": [
+        {
+          "type": "Product",
+          "priority": "required",
+          "requiredProperties": ["name", "image", "offers"],
+          "recommendedProperties": ["sku", "brand", "description", "color", "size", "material"],
+          "rationale": "Gives shopping agents a specific SKU, image, and offer pointer instead of a generic collection title."
+        },
+        {
+          "type": "Offer",
+          "priority": "required",
+          "requiredProperties": ["price", "priceCurrency", "availability"],
+          "recommendedProperties": ["sku", "url", "priceValidUntil", "itemCondition"],
+          "rationale": "Carries the price, currency, and stock state that must match the variant a shopper can actually buy."
+        },
+        {
+          "type": "BreadcrumbList",
+          "priority": "recommended",
+          "requiredProperties": ["itemListElement"],
+          "recommendedProperties": ["name", "item"],
+          "rationale": "Names the collection path so assistants can describe the category without guessing from filter query strings."
+        },
+        {
+          "type": "Organization",
+          "priority": "recommended",
+          "requiredProperties": ["name", "url"],
+          "recommendedProperties": ["logo", "sameAs", "contactPoint", "description"],
+          "rationale": "Identifies the merchant behind the storefront and the policies shoppers ask assistants to confirm."
+        }
+      ],
+      "aiCrawlerPolicy": {
+        "summary": "Allow AI shopping and citation crawlers on product, collection, and policy pages. Keep checkout, accounts, cart, and faceted filter URLs out of crawl scope so assistants cite canonical products.",
+        "llmsTxtGuidance": "Publish /llms.txt with an H1 brand line, a blockquote describing who the store serves, and H2 sections for Collections, Flagship products, and Shipping and returns. Each bullet should be a markdown link plus one sentence on price band, material, or policy.",
+        "bots": {
+          "GPTBot": "allow",
+          "OAI-SearchBot": "allow",
+          "ClaudeBot": "allow",
+          "PerplexityBot": "allow",
+          "Google-Extended": "allow",
+          "Bytespider": "optional"
+        }
+      },
+      "remediationPlaybooks": [
+        {
+          "id": "shopify-offer-parity",
+          "issueKey": "incomplete_schema_properties",
+          "severity": "critical",
+          "headline": "Keep variant price and availability identical in HTML and Offer markup",
+          "businessImpact": "Shopping agents quote the JSON-LD Offer. If the visible variant price, currency, or stock status differs, assistants cite a price the shopper cannot buy.",
+          "fixSteps": [
+            "Render the selected variant SKU, price, priceCurrency, and availability in both the visible product page and the matching Offer node.",
+            "Expose a canonical URL for each purchasable SKU and regenerate structured data when a server-rendered variant changes.",
+            "Compare a sample of live product pages after theme updates so sale prices and sold-out states do not linger in markup."
+          ],
+          "snippetHint": "Offer price, priceCurrency, availability, and sku must match the variant the shopper sees. Do not leave a compare-at price in the price field."
+        },
+        {
+          "id": "shopify-collection-canonical",
+          "issueKey": "missing_canonical",
+          "severity": "critical",
+          "headline": "Canonicalize collection pagination and close filter crawl traps",
+          "businessImpact": "Sort, filter, and page query URLs split equity and feed AI crawlers duplicate category copies with conflicting product sets.",
+          "fixSteps": [
+            "Point paginated and filtered collection URLs at the clean collection canonical, and noindex faceted combinations that are not real landing pages.",
+            "Allow AI crawlers on collection handles while disallowing cart, checkout, account, and internal search parameters in robots.txt.",
+            "Give each indexable collection one H1 and a short intro that names the assortment, materials, and who it is for."
+          ],
+          "snippetHint": "Use a self-referencing canonical on the primary collection URL. Do not let sort and filter parameters become indexable duplicates."
+        },
+        {
+          "id": "shopify-llms-collections",
+          "issueKey": "missing_llms_txt",
+          "severity": "critical",
+          "headline": "Publish collection summaries in a root /llms.txt manifest",
+          "businessImpact": "Without a manifest, shopping assistants infer the catalog from navigation chrome and miss flagship collections, shipping terms, and sizing guidance.",
+          "fixSteps": [
+            "Add /llms.txt at the shop domain root as UTF-8 markdown, and confirm the URL does not return a theme HTML page.",
+            "List priority collections and hero products as markdown links with one factual sentence on price band, material, or use case.",
+            "Link shipping, returns, and size-guide URLs so assistants can answer policy questions from the same manifest."
+          ],
+          "snippetHint": "Start with an H1 store name, a blockquote positioning line, then H2 sections for Collections, Products, and Policies."
+        },
+        {
+          "id": "shopify-pdp-citability",
+          "issueKey": "low_geo_citability",
+          "severity": "warning",
+          "headline": "Add factual product summaries that assistants can quote",
+          "businessImpact": "Slogan-only product descriptions give shopping agents no verifiable claims about materials, fit, lead time, or who the item is for.",
+          "fixSteps": [
+            "Follow the product H1 with a 40 to 80 word paragraph stating material, fit, primary use, and the price band of the default variant.",
+            "Use H2 headings for Materials, Sizing, Shipping, and Care, each followed by a direct answer rather than only a list of claims."
+          ],
+          "snippetHint": "Write subject-verb facts such as fabric weight, the return window in days, and which variant the default price refers to."
+        }
+      ],
+      "benchmarks": {
+        "targetOverallScore": 86,
+        "targetGeoScore": 84,
+        "idealWordCountRange": [400, 1800],
+        "minDirectAnswerParagraphs": 4
+      },
+      "updatedAt": "2026-12-12"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "nextjs-saas-landing",
+      "name": "Next.js SaaS Marketing Site",
+      "category": "Software & Cloud",
+      "description": "Scoring profile for Next.js SaaS marketing sites, pricing pages, and comparison routes where server-rendered copy must be citable by ChatGPT, Perplexity, and Claude without relying on client-only text.",
+      "weights": {
+        "geo": 0.45,
+        "structuredData": 0.27,
+        "technicalSeo": 0.28
+      },
+      "recommendedSchemas": [
+        {
+          "type": "SoftwareApplication",
+          "priority": "required",
+          "requiredProperties": ["name", "applicationCategory", "operatingSystem"],
+          "recommendedProperties": ["offers", "description", "url", "featureList"],
+          "rationale": "Tells answer engines the product category, runtime, and starting offer so comparison answers name the right plan."
+        },
+        {
+          "type": "Organization",
+          "priority": "required",
+          "requiredProperties": ["name", "url"],
+          "recommendedProperties": ["logo", "sameAs", "description", "contactPoint"],
+          "rationale": "Disambiguates the company from similarly named tools by pinning the canonical domain and public profiles."
+        },
+        {
+          "type": "FAQPage",
+          "priority": "recommended",
+          "requiredProperties": ["mainEntity"],
+          "recommendedProperties": ["name", "description"],
+          "rationale": "Exposes short answers on security, pricing, and implementation that match questions buyers paste into chat."
+        },
+        {
+          "type": "WebSite",
+          "priority": "bonus",
+          "requiredProperties": ["name", "url"],
+          "recommendedProperties": ["description", "potentialAction"],
+          "rationale": "Anchors the marketing domain and the on-site search target for branded navigational queries."
+        }
+      ],
+      "aiCrawlerPolicy": {
+        "summary": "Allow citation crawlers on marketing, pricing, comparison, changelog, and docs routes. Disallow authenticated app, preview, and draft routes so assistants recommend the public product.",
+        "llmsTxtGuidance": "Publish /llms.txt with H2 sections for Product, Pricing, Comparisons, Integrations, Security, and Docs. Each link needs a one-sentence summary a buyer can quote, including plan names and the deployment model.",
+        "bots": {
+          "GPTBot": "allow",
+          "OAI-SearchBot": "allow",
+          "ClaudeBot": "allow",
+          "PerplexityBot": "allow",
+          "Google-Extended": "allow-with-attribution",
+          "Bytespider": "monitor"
+        }
+      },
+      "remediationPlaybooks": [
+        {
+          "id": "nextjs-ssr-citability",
+          "issueKey": "low_geo_citability",
+          "severity": "critical",
+          "headline": "Put pricing and comparison facts in server-rendered HTML",
+          "businessImpact": "Client-only pricing tables are invisible to static HTML audits and to many AI crawlers, so assistants invent plan names or skip the product.",
+          "fixSteps": [
+            "Render the H1, pricing tier names, and a factual product summary in the initial HTML from the server or static export.",
+            "Keep comparison tables in static markup with plain text cells for limits, seats, and support response targets.",
+            "Do not hide the only description of the product inside a delayed client fetch or an image of a table."
+          ],
+          "snippetHint": "View source on the homepage and pricing route and confirm tier names, prices, and the product definition are present before the client bundle runs."
+        },
+        {
+          "id": "nextjs-software-schema",
+          "issueKey": "missing_recommended_schema",
+          "severity": "critical",
+          "headline": "Mark the product with SoftwareApplication and Organization JSON-LD",
+          "businessImpact": "Missing product markup leaves assistants guessing the category, operating system, and whether a published starting price exists.",
+          "fixSteps": [
+            "Add a JSON-LD graph with SoftwareApplication and Organization on the homepage and the pricing page.",
+            "Set applicationCategory, operatingSystem, and offers with price and priceCurrency for the primary public plan.",
+            "Add sameAs profiles for the company site, docs, and public status page so the brand entity stays unambiguous."
+          ],
+          "snippetHint": "Include name, applicationCategory, operatingSystem, and an Offer for the published starting price in application/ld+json."
+        },
+        {
+          "id": "nextjs-og-routes",
+          "issueKey": "incomplete_social_meta",
+          "severity": "warning",
+          "headline": "Ship complete social preview cards on every landing route",
+          "businessImpact": "Dynamic routes that omit a social title, description, or image produce blank previews when buyers share pricing or comparison URLs.",
+          "fixSteps": [
+            "Set a title, meta description, canonical, and Open Graph title, description, and image on each public marketing route.",
+            "Generate those tags in the server render so they exist in the HTML response, not only after client hydration."
+          ],
+          "snippetHint": "Use a 1200 by 630 image URL that returns HTTP 200 and a meta description between 70 and 160 characters."
+        },
+        {
+          "id": "nextjs-llms-pricing",
+          "issueKey": "missing_llms_txt",
+          "severity": "critical",
+          "headline": "Publish /llms.txt with pricing and comparison entry points",
+          "businessImpact": "Assistants shortlist vendors from manifests and docs indexes. A missing manifest drops the product out of buyer-intent answers.",
+          "fixSteps": [
+            "Add /llms.txt and, when the docs are long, /llms-full.txt generated at build time from the same source as the site.",
+            "Link pricing, security, integrations, and the top comparison pages with factual one-line summaries.",
+            "Disallow application and draft preview paths in robots.txt while allowing the marketing and docs hosts for citation bots."
+          ],
+          "snippetHint": "Include an H1, a blockquote value proposition, and markdown links whose anchor text matches the destination H1."
+        }
+      ],
+      "benchmarks": {
+        "targetOverallScore": 88,
+        "targetGeoScore": 90,
+        "idealWordCountRange": [500, 2200],
+        "minDirectAnswerParagraphs": 5
+      },
+      "updatedAt": "2026-12-12"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "b2b-fintech-platform",
+      "name": "B2B FinTech & Payments Platform",
+      "category": "Financial Technology",
+      "description": "Scoring profile for B2B payments, banking, and lending platforms whose buyers and AI assistants need citable fees, coverage regions, compliance posture, and API entry points.",
+      "weights": {
+        "geo": 0.36,
+        "structuredData": 0.34,
+        "technicalSeo": 0.3
+      },
+      "recommendedSchemas": [
+        {
+          "type": "FinancialProduct",
+          "priority": "required",
+          "requiredProperties": ["name", "provider", "feesAndCommissionsSpecification"],
+          "recommendedProperties": ["description", "url", "category", "interestRate"],
+          "rationale": "Publishes the fee-bearing product as its own entity so assistants do not merge it with the parent company or a different SKU."
+        },
+        {
+          "type": "Organization",
+          "priority": "required",
+          "requiredProperties": ["name", "url"],
+          "recommendedProperties": ["logo", "sameAs", "contactPoint", "description"],
+          "rationale": "Pins the legal entity buyers and assistants should name when they ask who operates the product."
+        },
+        {
+          "type": "SoftwareApplication",
+          "priority": "recommended",
+          "requiredProperties": ["name", "applicationCategory", "operatingSystem"],
+          "recommendedProperties": ["offers", "url", "featureList", "description"],
+          "rationale": "Describes the dashboard or API as software when buyers compare implementation effort and deployment model."
+        },
+        {
+          "type": "FAQPage",
+          "priority": "recommended",
+          "requiredProperties": ["mainEntity"],
+          "recommendedProperties": ["name", "description"],
+          "rationale": "Holds short answers on coverage, settlement timing, and compliance that must match the visible fee schedule."
+        }
+      ],
+      "aiCrawlerPolicy": {
+        "summary": "Allow search and citation crawlers on public product, pricing, coverage, and developer-doc pages. Keep customer portals and secret-bearing sandboxes disallowed, and monitor bulk training crawlers.",
+        "llmsTxtGuidance": "Publish /llms.txt sections for Products, Fees, Coverage, Compliance, and API docs. State the fee model, supported regions, and the canonical docs URL in plain sentences so assistants do not invent rates.",
+        "bots": {
+          "GPTBot": "allow",
+          "OAI-SearchBot": "allow",
+          "ClaudeBot": "allow",
+          "PerplexityBot": "allow",
+          "Google-Extended": "allow-with-attribution",
+          "Bytespider": "monitor"
+        }
+      },
+      "remediationPlaybooks": [
+        {
+          "id": "fintech-fee-clarity",
+          "issueKey": "low_geo_citability",
+          "severity": "critical",
+          "headline": "State fees, regions, and settlement timing in citable paragraphs",
+          "businessImpact": "Vague pricing pages push assistants toward competitors that publish an explicit fee formula, currency, and coverage limit.",
+          "fixSteps": [
+            "Open each product page with a paragraph naming the buyer, the fee model, the billing currency, and the regions served.",
+            "Put rate cards in HTML tables with columns for fee type, amount, currency, and when the fee applies.",
+            "Separate promotional rates from standard rates and show the date the schedule took effect."
+          ],
+          "snippetHint": "Write one sentence a treasurer can quote, such as the per-transaction fee, the monthly minimum, and the settlement window in business days."
+        },
+        {
+          "id": "fintech-product-schema",
+          "issueKey": "missing_recommended_schema",
+          "severity": "critical",
+          "headline": "Describe the financial product entity and the operating company",
+          "businessImpact": "Without FinancialProduct and Organization markup, assistants conflate the legal entity, the licensed product, and the marketing brand.",
+          "fixSteps": [
+            "Add FinancialProduct JSON-LD with name, provider, and feesAndCommissionsSpecification that matches the visible fee schedule.",
+            "Add Organization JSON-LD with url, logo, and sameAs links only to profiles the company actually controls.",
+            "Add SoftwareApplication markup when the offer includes a dashboard or API, and do not invent an interest rate the page does not publish."
+          ],
+          "snippetHint": "Keep provider.name identical to the legal entity in the footer. Omit interestRate when the product has no published rate."
+        },
+        {
+          "id": "fintech-llms-api",
+          "issueKey": "missing_llms_txt",
+          "severity": "critical",
+          "headline": "Index API and webhook docs from /llms.txt",
+          "businessImpact": "Integration buyers ask assistants for the canonical docs. If those URLs are absent, answers point at stale third-party copies.",
+          "fixSteps": [
+            "List the authentication overview, payments API, webhooks, and sandbox start URLs in /llms.txt with one-line summaries.",
+            "Link the status page and the changelog so freshness questions resolve to pages you control.",
+            "Keep secret-bearing dashboard routes disallowed while public reference pages stay allowed for citation bots."
+          ],
+          "snippetHint": "Use H2 headings for API, Webhooks, and Compliance, each with markdown links and a factual summary under 25 words."
+        },
+        {
+          "id": "fintech-locale-canonical",
+          "issueKey": "missing_canonical",
+          "severity": "warning",
+          "headline": "Keep one canonical URL per region and language",
+          "businessImpact": "Duplicate locale URLs with conflicting fee tables cause assistants to cite the wrong country price or an outdated region.",
+          "fixSteps": [
+            "Emit a self-referencing canonical on each localized public URL and alternate language links only for regions you actually serve.",
+            "Do not let currency switcher parameters create indexable duplicates of the same product page."
+          ],
+          "snippetHint": "Canonicalize pricing query variants back to the locale path that owns that fee schedule."
+        }
+      ],
+      "benchmarks": {
+        "targetOverallScore": 90,
+        "targetGeoScore": 88,
+        "idealWordCountRange": [700, 3400],
+        "minDirectAnswerParagraphs": 5
+      },
+      "updatedAt": "2026-12-12"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "cybersecurity-vendor",
+      "name": "Enterprise Cybersecurity Vendor",
+      "category": "Security & Compliance",
+      "description": "Scoring profile for enterprise security vendors whose trust centers, product pages, and threat research must stay citable without letting edge rules silently block AI search crawlers.",
+      "weights": {
+        "geo": 0.38,
+        "structuredData": 0.28,
+        "technicalSeo": 0.34
+      },
+      "recommendedSchemas": [
+        {
+          "type": "SoftwareApplication",
+          "priority": "required",
+          "requiredProperties": ["name", "applicationCategory", "operatingSystem"],
+          "recommendedProperties": ["description", "url", "featureList", "offers"],
+          "rationale": "States the product category and deployment surface so buyer assistants do not describe the suite as a generic services firm."
+        },
+        {
+          "type": "Organization",
+          "priority": "required",
+          "requiredProperties": ["name", "url"],
+          "recommendedProperties": ["logo", "sameAs", "description", "contactPoint"],
+          "rationale": "Anchors the vendor entity used in research citations and in trust-center references."
+        },
+        {
+          "type": "TechArticle",
+          "priority": "recommended",
+          "requiredProperties": ["headline", "author", "dateModified"],
+          "recommendedProperties": ["datePublished", "description", "proficiencyLevel"],
+          "rationale": "Shows who wrote a threat report and when it last changed so assistants do not cite stale indicators as current guidance."
+        },
+        {
+          "type": "FAQPage",
+          "priority": "recommended",
+          "requiredProperties": ["mainEntity"],
+          "recommendedProperties": ["name", "description"],
+          "rationale": "Captures deployment, data-handling, and support answers that security buyers paste into chat tools."
+        }
+      ],
+      "aiCrawlerPolicy": {
+        "summary": "Allow GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot on public product, docs, trust, and research pages. Tune edge bot rules so those crawlers are not dropped as generic automation, and monitor bulk scrapers separately.",
+        "llmsTxtGuidance": "Publish /llms.txt with sections for Platform, Trust center, Research, Integrations, and Docs. Link the current certification summary and the research index, and put the review date in the summary line.",
+        "bots": {
+          "GPTBot": "allow",
+          "OAI-SearchBot": "allow",
+          "ClaudeBot": "allow",
+          "PerplexityBot": "allow",
+          "Google-Extended": "allow-with-attribution",
+          "Bytespider": "monitor"
+        }
+      },
+      "remediationPlaybooks": [
+        {
+          "id": "cyber-waf-crawlers",
+          "issueKey": "blocked_ai_crawlers",
+          "severity": "critical",
+          "headline": "Stop edge bot rules from blocking citation crawlers",
+          "businessImpact": "A default bot challenge that blocks OAI-SearchBot or PerplexityBot removes public product and research pages from AI buyer shortlists.",
+          "fixSteps": [
+            "Review robots.txt and the edge bot policy for GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot on public hosts.",
+            "Allow those user agents on marketing, docs, trust, and research paths while still challenging anonymous traffic on login and admin routes.",
+            "Re-fetch robots.txt and a sample product URL after each policy change and confirm the citation bots receive HTTP 200."
+          ],
+          "snippetHint": "Allow the four citation bots on public paths, and keep disallow rules limited to application, admin, and authenticated portals."
+        },
+        {
+          "id": "cyber-research-freshness",
+          "issueKey": "incomplete_schema_properties",
+          "severity": "warning",
+          "headline": "Stamp threat research with an author and dateModified",
+          "businessImpact": "Undated research pages get cited as current guidance after indicators, affected products, or recommendations have changed.",
+          "fixSteps": [
+            "Add TechArticle JSON-LD on each public report with headline, author, datePublished, and dateModified.",
+            "Show the same dates in the visible byline so the HTML and the structured data agree.",
+            "Update dateModified when indicators, affected products, or the recommended action change."
+          ],
+          "snippetHint": "Use an ISO date for dateModified and name the author or research team you want assistants to attribute."
+        },
+        {
+          "id": "cyber-trust-llms",
+          "issueKey": "missing_llms_txt",
+          "severity": "critical",
+          "headline": "Expose the trust center and platform summary in /llms.txt",
+          "businessImpact": "Security buyers ask assistants about audit scope, deployment model, and integrations. A missing manifest yields generic or competitor answers.",
+          "fixSteps": [
+            "Publish /llms.txt linking the platform overview, trust center, integration catalog, and the research index.",
+            "Summarize deployment options and the primary buyer in the opening blockquote without pasting confidential control text.",
+            "Keep gated data rooms disallowed and public certification summaries allowed for citation bots."
+          ],
+          "snippetHint": "Name the public trust URL and the docs root in markdown links so assistants cite your pages instead of reseller copies."
+        },
+        {
+          "id": "cyber-faq-citability",
+          "issueKey": "low_geo_citability",
+          "severity": "warning",
+          "headline": "Answer deployment and compliance questions in plain paragraphs",
+          "businessImpact": "Logo walls and uncaptioned diagrams give assistants no sentence they can quote about architecture or responsibility boundaries.",
+          "fixSteps": [
+            "Use one H1 and H2 headings such as Deployment, Data handling, Integrations, and Support, each followed by a factual paragraph.",
+            "State where customer data is processed, which identity providers are supported, and how customers request the current certification letter."
+          ],
+          "snippetHint": "Lead each H2 with a 40 to 80 word answer that names the product, the deployment model, and the customer versus vendor boundary."
+        }
+      ],
+      "benchmarks": {
+        "targetOverallScore": 87,
+        "targetGeoScore": 86,
+        "idealWordCountRange": [800, 4200],
+        "minDirectAnswerParagraphs": 4
+      },
+      "updatedAt": "2026-12-12"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "local-medical-clinic",
+      "name": "Medical & Dental Clinic",
+      "category": "Healthcare & Local Services",
+      "description": "Scoring profile for medical and dental clinic sites that need accurate location, practitioner, and service facts so AI assistants refer patients to the right office and do not invent credentials.",
+      "weights": {
+        "geo": 0.33,
+        "structuredData": 0.4,
+        "technicalSeo": 0.27
+      },
+      "recommendedSchemas": [
+        {
+          "type": "MedicalClinic",
+          "priority": "required",
+          "requiredProperties": ["name", "address", "telephone"],
+          "recommendedProperties": ["medicalSpecialty", "openingHours", "url", "geo"],
+          "rationale": "Records the public clinic name, location, phone, and specialty that local assistants must repeat exactly."
+        },
+        {
+          "type": "Physician",
+          "priority": "required",
+          "requiredProperties": ["name", "medicalSpecialty"],
+          "recommendedProperties": ["affiliation", "address", "url", "honorificSuffix"],
+          "rationale": "Ties each practitioner to a specialty and to the clinic so biographies are not collapsed into an anonymous team grid."
+        },
+        {
+          "type": "FAQPage",
+          "priority": "recommended",
+          "requiredProperties": ["mainEntity"],
+          "recommendedProperties": ["name", "description"],
+          "rationale": "Holds hours, insurance, and new-patient answers that must stay consistent with the contact page."
+        },
+        {
+          "type": "LocalBusiness",
+          "priority": "recommended",
+          "requiredProperties": ["name", "address", "telephone"],
+          "recommendedProperties": ["openingHours", "geo", "url", "image"],
+          "rationale": "Gives multi-location brands a parent business entity while each office keeps its own clinic markup."
+        }
+      ],
+      "aiCrawlerPolicy": {
+        "summary": "Allow citation crawlers on public location, provider, and patient-education pages so nearby patients can discover the clinic. Keep portals and billing endpoints disallowed, and treat bulk training crawlers as optional.",
+        "llmsTxtGuidance": "Publish /llms.txt listing each location with address, phone, specialty, and booking URL, plus links to insurance, new-patient, and provider biography pages. Summaries must match the visible name, address, and phone and must not add services the clinic does not offer.",
+        "bots": {
+          "GPTBot": "allow",
+          "OAI-SearchBot": "allow",
+          "ClaudeBot": "allow",
+          "PerplexityBot": "allow",
+          "Google-Extended": "allow-with-attribution",
+          "Bytespider": "optional"
+        }
+      },
+      "remediationPlaybooks": [
+        {
+          "id": "clinic-nap-schema",
+          "issueKey": "incomplete_schema_properties",
+          "severity": "critical",
+          "headline": "Match clinic name, address, phone, and hours in JSON-LD",
+          "businessImpact": "Conflicting name, address, phone, or hours causes map results and AI referrals to send patients to the wrong door or a closed office.",
+          "fixSteps": [
+            "Mark each location with MedicalClinic JSON-LD whose name, street address, telephone, and opening hours match the visible page.",
+            "Add geo coordinates for the public entrance and a url that canonicalizes to that location page.",
+            "Remove retired locations from structured data on the same day the old URL is redirected."
+          ],
+          "snippetHint": "Use a postal address with street, city, region, and postal code, plus the telephone in the same format shown in the header."
+        },
+        {
+          "id": "clinic-physician-entity",
+          "issueKey": "missing_recommended_schema",
+          "severity": "critical",
+          "headline": "Publish practitioner credentials as Physician entities",
+          "businessImpact": "Assistants invent specialties and titles when biography pages lack a practitioner entity tied to the clinic.",
+          "fixSteps": [
+            "Add Physician JSON-LD on each biography with name, medicalSpecialty, and affiliation pointing at the clinic.",
+            "Keep honorifics and certifications identical in the visible biography and the structured data.",
+            "Link the biography URL as the canonical person page rather than only a shared team grid."
+          ],
+          "snippetHint": "Set affiliation to the clinic name and url, and list only medicalSpecialty values the clinician actually practices."
+        },
+        {
+          "id": "clinic-service-answers",
+          "issueKey": "low_geo_citability",
+          "severity": "warning",
+          "headline": "Write plain-language service answers with a clear care boundary",
+          "businessImpact": "Slogans without service facts lead assistants to overstate treatments or omit the conditions a clinic does not see.",
+          "fixSteps": [
+            "Follow each service H2 with a short paragraph naming who the visit is for, which location offers it, and how to book.",
+            "Add an FAQ for hours, insurance, new patients, and what to bring, using the same facts as the contact page.",
+            "State on education pages that they are general information and that care decisions happen with the clinician."
+          ],
+          "snippetHint": "Use one H1 per location page, then H2 headings for Services, Providers, Hours, and Insurance, each with a direct factual answer."
+        },
+        {
+          "id": "clinic-mobile-canonical",
+          "issueKey": "missing_viewport",
+          "severity": "warning",
+          "headline": "Fix mobile viewport, canonicals, and image text alternatives",
+          "businessImpact": "Location pages fail local discovery when the viewport is missing, office photos have no text alternative, or duplicate URLs compete.",
+          "fixSteps": [
+            "Set a device-width viewport, a self-referencing canonical, and a unique title and meta description on every location URL.",
+            "Write text alternatives for provider portraits and office photos that name the person or the clinic and city."
+          ],
+          "snippetHint": "Describe the image content, such as the clinic exterior on a named street, instead of leaving the alternative empty or repeating the file name."
+        }
+      ],
+      "benchmarks": {
+        "targetOverallScore": 88,
+        "targetGeoScore": 84,
+        "idealWordCountRange": [350, 1600],
+        "minDirectAnswerParagraphs": 4
+      },
+      "updatedAt": "2026-12-12"
+    }
+  ]
+}

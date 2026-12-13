@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "slug": "cybersecurity-vendor",
+  "name": "Enterprise Cybersecurity Vendor",
+  "category": "Security & Compliance",
+  "description": "Scoring profile for enterprise security vendors whose trust centers, product pages, and threat research must stay citable without letting edge rules silently block AI search crawlers.",
+  "weights": {
+    "geo": 0.38,
+    "structuredData": 0.28,
+    "technicalSeo": 0.34
+  },
+  "recommendedSchemas": [
+    {
+      "type": "SoftwareApplication",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "applicationCategory",
+        "operatingSystem"
+      ],
+      "recommendedProperties": [
+        "description",
+        "url",
+        "featureList",
+        "offers"
+      ],
+      "rationale": "States the product category and deployment surface so buyer assistants do not describe the suite as a generic services firm."
+    },
+    {
+      "type": "Organization",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "url"
+      ],
+      "recommendedProperties": [
+        "logo",
+        "sameAs",
+        "description",
+        "contactPoint"
+      ],
+      "rationale": "Anchors the vendor entity used in research citations and in trust-center references."
+    },
+    {
+      "type": "TechArticle",
+      "priority": "recommended",
+      "requiredProperties": [
+        "headline",
+        "author",
+        "dateModified"
+      ],
+      "recommendedProperties": [
+        "datePublished",
+        "description",
+        "proficiencyLevel"
+      ],
+      "rationale": "Shows who wrote a threat report and when it last changed so assistants do not cite stale indicators as current guidance."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "recommended",
+      "requiredProperties": [
+        "mainEntity"
+      ],
+      "recommendedProperties": [
+        "name",
+        "description"
+      ],
+      "rationale": "Captures deployment, data-handling, and support answers that security buyers paste into chat tools."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Allow GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot on public product, docs, trust, and research pages. Tune edge bot rules so those crawlers are not dropped as generic automation, and monitor bulk scrapers separately.",
+    "llmsTxtGuidance": "Publish /llms.txt with sections for Platform, Trust center, Research, Integrations, and Docs. Link the current certification summary and the research index, and put the review date in the summary line.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow-with-attribution",
+      "Bytespider": "monitor"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "cyber-waf-crawlers",
+      "issueKey": "blocked_ai_crawlers",
+      "severity": "critical",
+      "headline": "Stop edge bot rules from blocking citation crawlers",
+      "businessImpact": "A default bot challenge that blocks OAI-SearchBot or PerplexityBot removes public product and research pages from AI buyer shortlists.",
+      "fixSteps": [
+        "Review robots.txt and the edge bot policy for GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot on public hosts.",
+        "Allow those user agents on marketing, docs, trust, and research paths while still challenging anonymous traffic on login and admin routes.",
+        "Re-fetch robots.txt and a sample product URL after each policy change and confirm the citation bots receive HTTP 200."
+      ],
+      "snippetHint": "Allow the four citation bots on public paths, and keep disallow rules limited to application, admin, and authenticated portals."
+    },
+    {
+      "id": "cyber-research-freshness",
+      "issueKey": "incomplete_schema_properties",
+      "severity": "warning",
+      "headline": "Stamp threat research with an author and dateModified",
+      "businessImpact": "Undated research pages get cited as current guidance after indicators, affected products, or recommendations have changed.",
+      "fixSteps": [
+        "Add TechArticle JSON-LD on each public report with headline, author, datePublished, and dateModified.",
+        "Show the same dates in the visible byline so the HTML and the structured data agree.",
+        "Update dateModified when indicators, affected products, or the recommended action change."
+      ],
+      "snippetHint": "Use an ISO date for dateModified and name the author or research team you want assistants to attribute."
+    },
+    {
+      "id": "cyber-trust-llms",
+      "issueKey": "missing_llms_txt",
+      "severity": "critical",
+      "headline": "Expose the trust center and platform summary in /llms.txt",
+      "businessImpact": "Security buyers ask assistants about audit scope, deployment model, and integrations. A missing manifest yields generic or competitor answers.",
+      "fixSteps": [
+        "Publish /llms.txt linking the platform overview, trust center, integration catalog, and the research index.",
+        "Summarize deployment options and the primary buyer in the opening blockquote without pasting confidential control text.",
+        "Keep gated data rooms disallowed and public certification summaries allowed for citation bots."
+      ],
+      "snippetHint": "Name the public trust URL and the docs root in markdown links so assistants cite your pages instead of reseller copies."
+    },
+    {
+      "id": "cyber-faq-citability",
+      "issueKey": "low_geo_citability",
+      "severity": "warning",
+      "headline": "Answer deployment and compliance questions in plain paragraphs",
+      "businessImpact": "Logo walls and uncaptioned diagrams give assistants no sentence they can quote about architecture or responsibility boundaries.",
+      "fixSteps": [
+        "Use one H1 and H2 headings such as Deployment, Data handling, Integrations, and Support, each followed by a factual paragraph.",
+        "State where customer data is processed, which identity providers are supported, and how customers request the current certification letter."
+      ],
+      "snippetHint": "Lead each H2 with a 40 to 80 word answer that names the product, the deployment model, and the customer versus vendor boundary."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 87,
+    "targetGeoScore": 86,
+    "idealWordCountRange": [
+      800,
+      4200
+    ],
+    "minDirectAnswerParagraphs": 4
+  },
+  "updatedAt": "2026-12-12"
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "slug": "nextjs-saas-landing",
+  "name": "Next.js SaaS Marketing Site",
+  "category": "Software & Cloud",
+  "description": "Scoring profile for Next.js SaaS marketing sites, pricing pages, and comparison routes where server-rendered copy must be citable by ChatGPT, Perplexity, and Claude without relying on client-only text.",
+  "weights": {
+    "geo": 0.45,
+    "structuredData": 0.27,
+    "technicalSeo": 0.28
+  },
+  "recommendedSchemas": [
+    {
+      "type": "SoftwareApplication",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "applicationCategory",
+        "operatingSystem"
+      ],
+      "recommendedProperties": [
+        "offers",
+        "description",
+        "url",
+        "featureList"
+      ],
+      "rationale": "Tells answer engines the product category, runtime, and starting offer so comparison answers name the right plan."
+    },
+    {
+      "type": "Organization",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "url"
+      ],
+      "recommendedProperties": [
+        "logo",
+        "sameAs",
+        "description",
+        "contactPoint"
+      ],
+      "rationale": "Disambiguates the company from similarly named tools by pinning the canonical domain and public profiles."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "recommended",
+      "requiredProperties": [
+        "mainEntity"
+      ],
+      "recommendedProperties": [
+        "name",
+        "description"
+      ],
+      "rationale": "Exposes short answers on security, pricing, and implementation that match questions buyers paste into chat."
+    },
+    {
+      "type": "WebSite",
+      "priority": "bonus",
+      "requiredProperties": [
+        "name",
+        "url"
+      ],
+      "recommendedProperties": [
+        "description",
+        "potentialAction"
+      ],
+      "rationale": "Anchors the marketing domain and the on-site search target for branded navigational queries."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Allow citation crawlers on marketing, pricing, comparison, changelog, and docs routes. Disallow authenticated app, preview, and draft routes so assistants recommend the public product.",
+    "llmsTxtGuidance": "Publish /llms.txt with H2 sections for Product, Pricing, Comparisons, Integrations, Security, and Docs. Each link needs a one-sentence summary a buyer can quote, including plan names and the deployment model.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow-with-attribution",
+      "Bytespider": "monitor"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "nextjs-ssr-citability",
+      "issueKey": "low_geo_citability",
+      "severity": "critical",
+      "headline": "Put pricing and comparison facts in server-rendered HTML",
+      "businessImpact": "Client-only pricing tables are invisible to static HTML audits and to many AI crawlers, so assistants invent plan names or skip the product.",
+      "fixSteps": [
+        "Render the H1, pricing tier names, and a factual product summary in the initial HTML from the server or static export.",
+        "Keep comparison tables in static markup with plain text cells for limits, seats, and support response targets.",
+        "Do not hide the only description of the product inside a delayed client fetch or an image of a table."
+      ],
+      "snippetHint": "View source on the homepage and pricing route and confirm tier names, prices, and the product definition are present before the client bundle runs."
+    },
+    {
+      "id": "nextjs-software-schema",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Mark the product with SoftwareApplication and Organization JSON-LD",
+      "businessImpact": "Missing product markup leaves assistants guessing the category, operating system, and whether a published starting price exists.",
+      "fixSteps": [
+        "Add a JSON-LD graph with SoftwareApplication and Organization on the homepage and the pricing page.",
+        "Set applicationCategory, operatingSystem, and offers with price and priceCurrency for the primary public plan.",
+        "Add sameAs profiles for the company site, docs, and public status page so the brand entity stays unambiguous."
+      ],
+      "snippetHint": "Include name, applicationCategory, operatingSystem, and an Offer for the published starting price in application/ld+json."
+    },
+    {
+      "id": "nextjs-og-routes",
+      "issueKey": "incomplete_social_meta",
+      "severity": "warning",
+      "headline": "Ship complete social preview cards on every landing route",
+      "businessImpact": "Dynamic routes that omit a social title, description, or image produce blank previews when buyers share pricing or comparison URLs.",
+      "fixSteps": [
+        "Set a title, meta description, canonical, and Open Graph title, description, and image on each public marketing route.",
+        "Generate those tags in the server render so they exist in the HTML response, not only after client hydration."
+      ],
+      "snippetHint": "Use a 1200 by 630 image URL that returns HTTP 200 and a meta description between 70 and 160 characters."
+    },
+    {
+      "id": "nextjs-llms-pricing",
+      "issueKey": "missing_llms_txt",
+      "severity": "critical",
+      "headline": "Publish /llms.txt with pricing and comparison entry points",
+      "businessImpact": "Assistants shortlist vendors from manifests and docs indexes. A missing manifest drops the product out of buyer-intent answers.",
+      "fixSteps": [
+        "Add /llms.txt and, when the docs are long, /llms-full.txt generated at build time from the same source as the site.",
+        "Link pricing, security, integrations, and the top comparison pages with factual one-line summaries.",
+        "Disallow application and draft preview paths in robots.txt while allowing the marketing and docs hosts for citation bots."
+      ],
+      "snippetHint": "Include an H1, a blockquote value proposition, and markdown links whose anchor text matches the destination H1."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 88,
+    "targetGeoScore": 90,
+    "idealWordCountRange": [
+      500,
+      2200
+    ],
+    "minDirectAnswerParagraphs": 5
+  },
+  "updatedAt": "2026-12-12"
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "slug": "b2b-fintech-platform",
+  "name": "B2B FinTech & Payments Platform",
+  "category": "Financial Technology",
+  "description": "Scoring profile for B2B payments, banking, and lending platforms whose buyers and AI assistants need citable fees, coverage regions, compliance posture, and API entry points.",
+  "weights": {
+    "geo": 0.36,
+    "structuredData": 0.34,
+    "technicalSeo": 0.3
+  },
+  "recommendedSchemas": [
+    {
+      "type": "FinancialProduct",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "provider",
+        "feesAndCommissionsSpecification"
+      ],
+      "recommendedProperties": [
+        "description",
+        "url",
+        "category",
+        "interestRate"
+      ],
+      "rationale": "Publishes the fee-bearing product as its own entity so assistants do not merge it with the parent company or a different SKU."
+    },
+    {
+      "type": "Organization",
+      "priority": "required",
+      "requiredProperties": [
+        "name",
+        "url"
+      ],
+      "recommendedProperties": [
+        "logo",
+        "sameAs",
+        "contactPoint",
+        "description"
+      ],
+      "rationale": "Pins the legal entity buyers and assistants should name when they ask who operates the product."
+    },
+    {
+      "type": "SoftwareApplication",
+      "priority": "recommended",
+      "requiredProperties": [
+        "name",
+        "applicationCategory",
+        "operatingSystem"
+      ],
+      "recommendedProperties": [
+        "offers",
+        "url",
+        "featureList",
+        "description"
+      ],
+      "rationale": "Describes the dashboard or API as software when buyers compare implementation effort and deployment model."
+    },
+    {
+      "type": "FAQPage",
+      "priority": "recommended",
+      "requiredProperties": [
+        "mainEntity"
+      ],
+      "recommendedProperties": [
+        "name",
+        "description"
+      ],
+      "rationale": "Holds short answers on coverage, settlement timing, and compliance that must match the visible fee schedule."
+    }
+  ],
+  "aiCrawlerPolicy": {
+    "summary": "Allow search and citation crawlers on public product, pricing, coverage, and developer-doc pages. Keep customer portals and secret-bearing sandboxes disallowed, and monitor bulk training crawlers.",
+    "llmsTxtGuidance": "Publish /llms.txt sections for Products, Fees, Coverage, Compliance, and API docs. State the fee model, supported regions, and the canonical docs URL in plain sentences so assistants do not invent rates.",
+    "bots": {
+      "GPTBot": "allow",
+      "OAI-SearchBot": "allow",
+      "ClaudeBot": "allow",
+      "PerplexityBot": "allow",
+      "Google-Extended": "allow-with-attribution",
+      "Bytespider": "monitor"
+    }
+  },
+  "remediationPlaybooks": [
+    {
+      "id": "fintech-fee-clarity",
+      "issueKey": "low_geo_citability",
+      "severity": "critical",
+      "headline": "State fees, regions, and settlement timing in citable paragraphs",
+      "businessImpact": "Vague pricing pages push assistants toward competitors that publish an explicit fee formula, currency, and coverage limit.",
+      "fixSteps": [
+        "Open each product page with a paragraph naming the buyer, the fee model, the billing currency, and the regions served.",
+        "Put rate cards in HTML tables with columns for fee type, amount, currency, and when the fee applies.",
+        "Separate promotional rates from standard rates and show the date the schedule took effect."
+      ],
+      "snippetHint": "Write one sentence a treasurer can quote, such as the per-transaction fee, the monthly minimum, and the settlement window in business days."
+    },
+    {
+      "id": "fintech-product-schema",
+      "issueKey": "missing_recommended_schema",
+      "severity": "critical",
+      "headline": "Describe the financial product entity and the operating company",
+      "businessImpact": "Without FinancialProduct and Organization markup, assistants conflate the legal entity, the licensed product, and the marketing brand.",
+      "fixSteps": [
+        "Add FinancialProduct JSON-LD with name, provider, and feesAndCommissionsSpecification that matches the visible fee schedule.",
+        "Add Organization JSON-LD with url, logo, and sameAs links only to profiles the company actually controls.",
+        "Add SoftwareApplication markup when the offer includes a dashboard or API, and do not invent an interest rate the page does not publish."
+      ],
+      "snippetHint": "Keep provider.name identical to the legal entity in the footer. Omit interestRate when the product has no published rate."
+    },
+    {
+      "id": "fintech-llms-api",
+      "issueKey": "missing_llms_txt",
+      "severity": "critical",
+      "headline": "Index API and webhook docs from /llms.txt",
+      "businessImpact": "Integration buyers ask assistants for the canonical docs. If those URLs are absent, answers point at stale third-party copies.",
+      "fixSteps": [
+        "List the authentication overview, payments API, webhooks, and sandbox start URLs in /llms.txt with one-line summaries.",
+        "Link the status page and the changelog so freshness questions resolve to pages you control.",
+        "Keep secret-bearing dashboard routes disallowed while public reference pages stay allowed for citation bots."
+      ],
+      "snippetHint": "Use H2 headings for API, Webhooks, and Compliance, each with markdown links and a factual summary under 25 words."
+    },
+    {
+      "id": "fintech-locale-canonical",
+      "issueKey": "missing_canonical",
+      "severity": "warning",
+      "headline": "Keep one canonical URL per region and language",
+      "businessImpact": "Duplicate locale URLs with conflicting fee tables cause assistants to cite the wrong country price or an outdated region.",
+      "fixSteps": [
+        "Emit a self-referencing canonical on each localized public URL and alternate language links only for regions you actually serve.",
+        "Do not let currency switcher parameters create indexable duplicates of the same product page."
+      ],
+      "snippetHint": "Canonicalize pricing query variants back to the locale path that owns that fee schedule."
+    }
+  ],
+  "benchmarks": {
+    "targetOverallScore": 90,
+    "targetGeoScore": 88,
+    "idealWordCountRange": [
+      700,
+      3400
+    ],
+    "minDirectAnswerParagraphs": 5
+  },
+  "updatedAt": "2026-12-12"
+}
